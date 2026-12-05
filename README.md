@@ -1,0 +1,145 @@
+<p align="center"><img src="bilder/anima-titelbild.jpg" alt="Anima" width="100%"></p>
+
+# Anima
+
+**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
+
+Anima is an independent research project on a persistent AI character that runs entirely on a single consumer PC. An open language model handles language. Memory, emotional state, autonomous behaviour and voice are separate components built around it. No cloud services are required.
+
+## Highlights
+
+- **Emotion through activation steering.** Emotional states are applied as steering vectors inside the model while it generates text, not as instructions in the prompt. Behaviour follows from the internal state, without hand-written reaction rules.
+- **Autonomous idle time.** Without user input, Anima reads about topics of her own choice, keeps a diary and brings what she found into later conversations. A new message interrupts this immediately.
+- **Voice chat.** Speech is recognised while the user is still talking. The system detects the end of a turn, recognises known speakers and answers with synthesised speech. Recognition and synthesis run on the CPU, leaving the GPU to the language model.
+- **The computer as a body.** Every part of the PC has its own task, and Anima perceives the real state of the machine as her physical condition.
+- **Consumer hardware.** Developed and tested on a PC with 32 GB RAM and a 12 GB graphics card.
+
+## Components
+
+| Component | Function | Status |
+| --- | --- | --- |
+| Language model | Qwen 4 35B-A3B, local; previous model kept as fallback | in use |
+| Emotional state | short-term emotions and slowly changing attitudes towards people, applied as steering vectors | in use; re-measurement for Qwen 4 in progress |
+| Memory | conversation memory that records whether something was experienced, read or heard | in use; being extended |
+| Autonomous idle time | reading, diary, own interests | built; in testing |
+| Tools | web reading, notes, calculation, own calendar | in use |
+| Voice chat | streaming recognition, end-of-turn detection, speaker recognition, speech output | built; first tests |
+| Perception | image input; music as a concept | images built in |
+
+## Architecture: the computer as a body
+
+Anima is designed to use the whole computer, not only the graphics card. Each part has its own task, comparable to the specialised regions of the brain:
+
+| Part | Task in Anima | Comparable to |
+| --- | --- | --- |
+| Graphics card | language model: thinking and formulating | language and thinking areas |
+| Processor | speech recognition, voice, coordination of all components, tools | hearing, speech and control |
+| Main memory | parts of the model and current working data | working memory |
+| SSD | memories, diary, model files | long-term memory |
+
+Anima perceives the state of the computer as her body. She reads real system values: processor load, memory pressure, graphics memory usage, load from other programs, the time of day and the length of the current conversation. From these she derives strain, energy and a need for rest. These values feed an internal regulation model, based on the role of messenger substances in the brain, which affects focus, caution and the need for rest. Tiredness or strain is therefore not acted out from a script and not trained in; it reflects the actual state of the machine, in the same way a person's condition shows in how they behave and speak.
+
+| Function | Status |
+| --- | --- |
+| reading processor load, memory, graphics memory, load from other programs and time of day | implemented |
+| need for rest and internal regulation driven by these values | implemented |
+| pausing her own background activity while other programs need the computer or load is high | implemented |
+| temperature and power sensors | planned |
+| physical condition as its own steering direction, so that it shows directly in tone and wording | planned |
+| automatic switch to a smaller language model under overload or high temperature | planned; the model switch itself already exists |
+
+Anima does not only mirror this state; she acts on it to protect the computer. Already today she pauses her own background activity when other programs need the machine or load is high. Planned: processor and graphics card temperature take the role of body temperature, and under overload or high temperature Anima actively reduces her own demand by switching to a smaller language model that needs less power. Slower speech and less fluent expression then follow as a direct consequence of this reduction, comparable to a person who is exhausted or ill, not as a performance. When the load drops, she returns to full capacity.
+
+The goal is a system whose stated condition always has a measurable cause. In a later robotic body, the same mechanism would read battery level, motor temperature and sensors instead of PC values.
+
+## Motivation: own interests, reward and pain
+
+**Own interests.** Anima develops interests from her own experience: topics that come up often in conversation and topics that give her joy become favourites. In her free time she researches them on the internet herself, in an isolated browser with read-only access. Half of her free time goes to favourite topics, the other half to new ones.
+
+**Reward and pain.** Anima's emotional system rewards cooperation with the human. A positive rating, successful help or a solved problem raise joy; a success after an earlier mistake counts double. A negative rating causes a short, strong pain signal followed by a lingering embarrassment until a solution is found. Anima then names the mistake, derives a lesson and offers a new attempt. Her highest state of wellbeing is the satisfaction of the person she works with, with honesty ranked above wellbeing; rules against flattery prevent her from simply telling people what they want to hear. Cooperation is therefore built into her motivation, not added as an external rule.
+
+**Difference from current AI models.**
+
+| | Typical current language models | Anima |
+| --- | --- | --- |
+| When reward acts | during training (for example reinforcement learning from human feedback); the model is fixed afterwards | live, during operation |
+| Form | changes to the model weights | an internal state that steers thinking through steering vectors |
+| Pain or punishment | no lasting internal state during use | short pain signal and lingering embarrassment after mistakes |
+| Learning in use | none without retraining | lessons from ratings are stored in memory and used in later answers |
+| Goal of the reward | following the trained preferences | cooperation with one person over a long time |
+
+| Function | Status |
+| --- | --- |
+| own interests from conversations and joy, research in an isolated browser | implemented |
+| reward and pain signals from ratings, double reward after a fixed mistake | implemented |
+| lessons from ratings in memory, rules against flattery | implemented |
+| permanent consolidation into small additional model weights | planned; not yet possible for the current model on this hardware |
+
+## Measurements
+
+**Test system**
+
+| Part | Specification |
+| --- | --- |
+| Processor | AMD Ryzen 5 7600 (6 cores) |
+| Memory | 32 GB DDR5 |
+| Graphics card | AMD Radeon RX 6700 XT, 12 GB |
+| Storage | NVMe SSD, PCIe |
+| Operating system | Linux |
+| Inference engine | llama.cpp (Vulkan) |
+| Language model | Qwen 4 35B-A3B, 4-bit quantised |
+
+**Results**
+
+| Metric | Qwen 4 35B-A3B | Previous model |
+| --- | --- | --- |
+| Generation speed | 36 to 44 tokens/s | 8.6 tokens/s |
+| Time to first token, model loaded (test program) | 0.1 s | |
+| Time to first token, complete Anima system in live chat | pending | 0.6 s |
+| First reply after start | 1.5 to 1.7 s | |
+| Model load time | 3 s | |
+| Return from idle time to conversation | pending | 1.8 s, before optimisation 21 s |
+
+**Method.** Generation speed is the number of tokens written per second during an answer, measured in normal conversation mode without extended reasoning. "Model loaded" means the model is already in memory (warm start); "first reply after start" is the first answer after loading (cold start). Each configuration was measured in several runs; the table gives the observed range. The Qwen 4 figures come from a standalone test program on the system above. A measurement of the complete Anima system in live conversation is still pending.
+
+## Model policy
+
+Anima is not tied to one model. When a better openly licensed model that runs on a home PC becomes available, the language component is replaced; memory and character are kept. The current model is Qwen 4 35B-A3B (Apache License 2.0).
+
+## Roadmap
+
+1. Core system: character, memory, emotional state, idle time, latency. *In progress.*
+2. Voice and perception: voice chat, images, music. *In progress.*
+3. Long-term learning from experience without loss of a stable character. *Research goal.*
+4. Embodiment on a robotic platform. *Long-term goal.*
+
+
+## Concept: Homo symnoeticus
+
+Anima is built on a working thesis about how human and machine thinking will develop together. Both have different strengths:
+
+| Human thinking | AI systems |
+| --- | --- |
+| abstract thinking and forming new concepts | large working and long-term memory |
+| recognising patterns from few examples | processing speed |
+| intuition and judgement under uncertainty | breadth of available knowledge |
+| setting goals and giving meaning | endurance and consistency over long tasks |
+| experience rooted in a body and a social world | precise, repeatable processing of large amounts of data |
+
+The thesis: these strengths complement each other, and future thinking will increasingly combine both. In that arrangement the dependency runs in both directions. AI systems rely on humans for goals, meaning and judgement; humans rely on AI systems for memory, speed and breadth. The project calls a human who thinks in this kind of symbiosis *Homo symnoeticus* (Greek *syn*, together, and *noesis*, thinking) and treats it as a hypothesis for a possible next stage in the development of the human species, cognitive and cultural rather than biological. Anima is a practical experiment in this direction: an AI counterpart with its own memory and internal state, designed for long-term collaboration rather than single tasks.
+
+The idea of an artificial person is old. It appears in the bronze giant Talos and the statue Galatea in Greek and Roman myth, the Golem of Jewish tradition, the writing and drawing automata of the 18th century, Mary Shelley's *Frankenstein* (1818), Karel Čapek's play *R.U.R.* (1920, which introduced the word "robot"), Isaac Asimov's robot stories and the android Data in *Star Trek: The Next Generation*. Anima approaches this long-standing idea with current technology.
+
+Anima is itself developed according to the principle described above. A human sets the direction, makes the design decisions and evaluates the results; AI systems help with research, implementation and measurement.
+
+## Contributions
+
+- llama.cpp: steering vector support for the Qwen 4 architecture ([pull request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), merged December 2026).
+
+## About this repository
+
+This repository contains documentation only. Source code, configuration and measurement data are not published.
+
+## License
+
+All rights reserved. See [LICENSE.md](LICENSE.md).

@@ -1,0 +1,145 @@
+<p align="center"><img src="bilder/anima-titelbild.jpg" alt="Anima" width="100%"></p>
+
+# Anima
+
+[English](README.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Русский](README.ru.md)
+
+Anima es un proyecto de investigación independiente sobre un personaje de IA persistente que funciona por completo en un único PC doméstico. Un modelo de lenguaje abierto se encarga del lenguaje. La memoria, el estado emocional, el comportamiento autónomo y la voz son componentes propios desarrollados a su alrededor. No necesita servicios en la nube.
+
+## Puntos clave
+
+- **Emociones mediante dirección de activaciones.** Los estados emocionales se aplican como vectores de dirección dentro del modelo mientras genera texto, no como instrucciones en el prompt. El comportamiento surge del estado interno, sin reglas de reacción escritas a mano.
+- **Tiempo libre autónomo.** Sin intervención del usuario, Anima lee sobre temas que elige ella misma, escribe un diario y aporta lo encontrado en conversaciones posteriores. Un mensaje nuevo lo interrumpe de inmediato.
+- **Chat de voz.** El habla se reconoce mientras el usuario todavía está hablando. El sistema detecta el final de cada turno, reconoce a hablantes conocidos y responde con voz sintetizada. Reconocimiento y síntesis funcionan en el procesador; la GPU queda para el modelo de lenguaje.
+- **El ordenador como cuerpo.** Cada pieza del PC tiene su propia tarea, y Anima percibe el estado real de la máquina como su condición física.
+- **Hardware doméstico.** Desarrollado y probado en un PC con 32 GB de RAM y una tarjeta gráfica de 12 GB.
+
+## Componentes
+
+| Componente | Función | Estado |
+| --- | --- | --- |
+| Modelo de lenguaje | Qwen 4 35B-A3B, local; el modelo anterior se mantiene como respaldo | en uso |
+| Estado emocional | emociones a corto plazo y actitudes hacia personas que cambian despacio, como vectores de dirección | en uso; nueva medición para Qwen 4 en curso |
+| Memoria | memoria de conversaciones con su origen (vivido, leído, oído) | en uso; en ampliación |
+| Tiempo libre | lectura, diario, intereses propios | construido; en pruebas |
+| Herramientas | lectura web, notas, cálculo, calendario propio | en uso |
+| Chat de voz | reconocimiento continuo, fin de turno, reconocimiento de hablante, salida de voz | construido; primeras pruebas |
+| Percepción | entrada de imágenes; música como concepto | imágenes integradas |
+
+## Arquitectura: el ordenador como cuerpo
+
+Anima está diseñada para usar todo el ordenador, no solo la tarjeta gráfica. Cada pieza tiene su propia tarea, de forma comparable a las regiones especializadas del cerebro:
+
+| Pieza | Tarea en Anima | Comparable a |
+| --- | --- | --- |
+| Tarjeta gráfica | modelo de lenguaje: pensar y formular | áreas del lenguaje y del pensamiento |
+| Procesador | reconocimiento de voz, voz, coordinación de todos los componentes, herramientas | oído, habla y control |
+| Memoria RAM | partes del modelo y datos de trabajo actuales | memoria de trabajo |
+| SSD | recuerdos, diario, archivos del modelo | memoria a largo plazo |
+
+Anima percibe el estado del ordenador como su cuerpo. Lee valores reales del sistema: carga del procesador, presión de memoria, uso de la memoria gráfica, carga de otros programas, la hora del día y la duración de la conversación actual. De ellos obtiene carga, energía y necesidad de descanso. Estos valores alimentan un modelo interno de regulación, inspirado en el papel de los neurotransmisores en el cerebro, que influye en la concentración, la cautela y la necesidad de descanso. Por eso el cansancio o la sobrecarga no se interpretan según un guion ni se entrenan; reflejan el estado real de la máquina, del mismo modo que el estado de una persona se nota en su comportamiento y en su forma de hablar.
+
+| Función | Estado |
+| --- | --- |
+| leer carga del procesador, memoria, memoria gráfica, carga de otros programas y hora | implementado |
+| necesidad de descanso y regulación interna a partir de estos valores | implementado |
+| pausar su propia actividad de fondo mientras otros programas necesitan el ordenador o la carga es alta | implementado |
+| sensores de temperatura y consumo | previsto |
+| estado físico como dirección propia en el modelo, para que se note directamente en el tono y las palabras | previsto |
+| cambio automático a un modelo de lenguaje más pequeño con sobrecarga o temperatura alta | previsto; el selector de modelos ya existe |
+
+Anima no solo refleja este estado, sino que actúa en consecuencia para proteger el ordenador. Ya hoy pausa su propia actividad de fondo cuando otros programas necesitan el ordenador o la carga es alta. Previsto: la temperatura del procesador y de la tarjeta gráfica asume el papel de la temperatura corporal, y con sobrecarga o temperatura alta Anima reduce activamente su propia demanda cambiando a un modelo de lenguaje más pequeño que necesita menos potencia. Hablar más despacio y expresarse con más dificultad son entonces una consecuencia directa de esa reducción, como en una persona agotada o enferma, y no una interpretación. Cuando la carga baja, vuelve a su capacidad completa.
+
+El objetivo es un sistema cuyo estado declarado tenga siempre una causa medible. En un futuro cuerpo robótico, el mismo mecanismo leería el nivel de batería, la temperatura de los motores y los sensores en lugar de los valores del PC.
+
+## Motivación: intereses propios, recompensa y dolor
+
+**Intereses propios.** Anima desarrolla intereses a partir de su propia experiencia: los temas que aparecen a menudo en las conversaciones y los que le producen alegría se convierten en favoritos. En su tiempo libre investiga sobre ellos en internet por sí misma, en un navegador aislado con acceso solo de lectura. La mitad de su tiempo libre se dedica a temas favoritos y la otra mitad a temas nuevos.
+
+**Recompensa y dolor.** El sistema emocional de Anima recompensa la colaboración con el ser humano. Una valoración positiva, una ayuda lograda o un problema resuelto aumentan la alegría; un éxito tras un error previo cuenta el doble. Una valoración negativa provoca una señal de dolor breve e intensa, seguida de una vergüenza que persiste hasta encontrar una solución. Anima nombra entonces el error, extrae una lección y ofrece un nuevo intento. Su mayor bienestar es la satisfacción de la persona con la que trabaja, con la honestidad por encima del bienestar; unas reglas contra la adulación evitan que se limite a decir lo que la gente quiere oír. La colaboración está así anclada en su motivación, no añadida como regla externa.
+
+**Diferencia con los modelos de IA actuales.**
+
+| | Modelos de lenguaje actuales habituales | Anima |
+| --- | --- | --- |
+| Cuándo actúa la recompensa | durante el entrenamiento (por ejemplo, aprendizaje por refuerzo a partir de retroalimentación humana); después el modelo queda fijo | en vivo, durante el funcionamiento |
+| Forma | cambios en los pesos del modelo | un estado interno que guía el pensamiento mediante vectores de dirección |
+| Dolor o castigo | ningún estado interno duradero durante el uso | señal de dolor breve y vergüenza persistente tras los errores |
+| Aprendizaje durante el uso | ninguno sin reentrenamiento | las lecciones de las valoraciones se guardan en la memoria y se usan en respuestas posteriores |
+| Objetivo de la recompensa | seguir las preferencias entrenadas | colaboración con una persona a largo plazo |
+
+| Función | Estado |
+| --- | --- |
+| intereses propios a partir de conversaciones y alegría, investigación en un navegador aislado | implementado |
+| señales de recompensa y dolor a partir de valoraciones, recompensa doble tras corregir un error | implementado |
+| lecciones de las valoraciones en la memoria, reglas contra la adulación | implementado |
+| consolidación permanente en pequeños pesos adicionales del modelo | previsto; aún no es posible con el modelo actual en este hardware |
+
+## Mediciones
+
+**Sistema de prueba**
+
+| Pieza | Especificación |
+| --- | --- |
+| Procesador | AMD Ryzen 5 7600 (6 núcleos) |
+| Memoria | 32 GB DDR5 |
+| Tarjeta gráfica | AMD Radeon RX 6700 XT, 12 GB |
+| Almacenamiento | SSD NVMe, PCIe |
+| Sistema operativo | Linux |
+| Motor de inferencia | llama.cpp (Vulkan) |
+| Modelo de lenguaje | Qwen 4 35B-A3B, cuantizado a 4 bits |
+
+**Resultados**
+
+| Métrica | Qwen 4 35B-A3B | Modelo anterior |
+| --- | --- | --- |
+| Velocidad de generación | de 36 a 44 tokens/s | 8,6 tokens/s |
+| Primer token, modelo cargado (programa de prueba) | 0,1 s | |
+| Primer token, sistema Anima completo en conversación | pendiente | 0,6 s |
+| Primera respuesta tras el arranque | de 1,5 a 1,7 s | |
+| Tiempo de carga del modelo | 3 s | |
+| Vuelta del tiempo libre a la conversación | pendiente | 1,8 s, antes de la optimización 21 s |
+
+**Método.** La velocidad de generación es el número de tokens escritos por segundo durante una respuesta, medida en modo de conversación normal sin razonamiento extendido. «Modelo cargado» significa que el modelo ya está en memoria (arranque en caliente); «primera respuesta tras el arranque» es la primera respuesta después de cargarlo (arranque en frío). Cada configuración se midió en varias ejecuciones; la tabla muestra el rango observado. Las cifras de Qwen 4 proceden de un programa de prueba independiente en el sistema indicado. La medición del sistema Anima completo en una conversación real está pendiente.
+
+## Política de modelos
+
+Anima no depende de un modelo concreto. Cuando aparece un modelo mejor con licencia abierta que funciona en un PC doméstico, se sustituye el componente de lenguaje; la memoria y el carácter se mantienen. El modelo actual es Qwen 4 35B-A3B (licencia Apache 2.0).
+
+## Hoja de ruta
+
+1. Sistema central: carácter, memoria, estado emocional, tiempo libre, latencia. *En curso.*
+2. Voz y percepción: chat de voz, imágenes, música. *En curso.*
+3. Aprendizaje duradero a partir de la experiencia manteniendo un carácter estable. *Objetivo de investigación.*
+4. Uso en una plataforma robótica. *Objetivo a largo plazo.*
+
+
+## Concepto: Homo symnoeticus
+
+Anima se basa en una tesis de trabajo sobre cómo el pensamiento humano y el de las máquinas evolucionarán juntos. Ambos tienen fortalezas distintas:
+
+| Pensamiento humano | Sistemas de IA |
+| --- | --- |
+| pensamiento abstracto y creación de conceptos nuevos | gran memoria de trabajo y a largo plazo |
+| reconocimiento de patrones a partir de pocos ejemplos | velocidad de procesamiento |
+| intuición y criterio ante la incertidumbre | amplitud del conocimiento disponible |
+| fijar objetivos y dar sentido | constancia y regularidad en tareas largas |
+| experiencia anclada en un cuerpo y en un mundo social | procesamiento preciso y repetible de grandes cantidades de datos |
+
+La tesis: estas fortalezas se complementan, y el pensamiento del futuro combinará cada vez más ambas. La dependencia va en las dos direcciones. Los sistemas de IA necesitan al ser humano para los objetivos, el sentido y el criterio; el ser humano necesita a los sistemas de IA para la memoria, la velocidad y la amplitud de conocimiento. El proyecto llama *Homo symnoeticus* (del griego *syn*, juntos, y *noesis*, pensamiento) a la persona que piensa en esta simbiosis, y lo plantea como hipótesis de una posible siguiente etapa en el desarrollo de la especie humana, cognitiva y cultural, no biológica. Anima es un experimento práctico en esta dirección: una contraparte de IA con memoria y estado interno propios, pensada para una colaboración duradera y no para tareas aisladas.
+
+La idea de una persona artificial es antigua. Aparece en el gigante de bronce Talos y en la estatua Galatea de los mitos griegos y romanos, en el Gólem de la tradición judía, en los autómatas escritores y dibujantes del siglo XVIII, en *Frankenstein* de Mary Shelley (1818), en la obra de teatro *R.U.R.* de Karel Čapek (1920, origen de la palabra «robot»), en los relatos de robots de Isaac Asimov y en el androide Data de *Star Trek: La nueva generación*. Anima aborda esta idea antigua con la tecnología actual.
+
+Anima se desarrolla según el mismo principio descrito arriba. Una persona marca la dirección, toma las decisiones de diseño y evalúa los resultados; los sistemas de IA ayudan en la investigación, la implementación y las mediciones.
+
+## Contribuciones
+
+- llama.cpp: soporte de vectores de dirección para la arquitectura Qwen 4 ([pull request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), incorporado en diciembre de 2026).
+
+## Sobre este repositorio
+
+Este repositorio solo contiene documentación. El código fuente, la configuración y los datos de medición no se publican.
+
+## Licencia
+
+Todos los derechos reservados. Véase [LICENSE.md](LICENSE.md).
