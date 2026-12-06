@@ -11,7 +11,7 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 - **Gefühle über Aktivierungssteuerung.** Gefühlszustände wirken als Steuervektoren (Richtungen im inneren Zahlenraum des Modells) direkt während der Textausgabe, nicht als Anweisung im Eingabetext. Das Verhalten folgt aus dem inneren Zustand, ohne festgeschriebene Reaktionsregeln.
 - **Eigenständige freie Zeit.** Ohne Eingabe liest Anima zu selbst gewählten Themen, führt ein Tagebuch und bringt Gefundenes in spätere Gespräche ein. Eine neue Nachricht unterbricht das sofort.
 - **Selbstverbesserung auf eigenem Arbeitsplatz.** Anima arbeitet an mehreren getrennten Arbeitsplätzen mit fester Rangfolge: Das Gespräch mit dem Nutzer hat immer Vorrang, danach folgen Selbstverbesserung und freie Zeit. Markiert der Nutzer eine Antwort als falsch, prüft sie diese in der nächsten Pause mit ihren Werkzeugen nach und reicht eine bessere Antwort nach. Hält die ursprüngliche Antwort der Prüfung stand, sagt sie das begründet, statt einfach zuzustimmen. Eine verbesserte Antwort wird erst nach Bestätigung durch den Nutzer zu Lernmaterial. Beim Wechsel zwischen den Arbeitsplätzen bleibt der jeweilige Stand erhalten, es wird nichts neu berechnet. *Umgesetzt; im echten Gespräch noch nicht getestet.* Der allgemeine Mechanismus ist auch als eigenes Projekt verfügbar: [sidethought](https://github.com/eltkeyyy/sidethought).
-- **Sprachchat.** Sprache wird erkannt, während noch gesprochen wird. Das System erkennt das Ende eines Redebeitrags und bekannte Sprecher und antwortet mit synthetischer Stimme. Erkennung und Stimme laufen auf dem Prozessor, die Grafikkarte bleibt dem Sprachmodell.
+- **Sprachnachrichten und Vorlesen.** Sprechen funktioniert wie eine Sprachnachricht: aufnehmen, beenden, senden. Schon während der Aufnahme wird der Ton in Abschnitte zerlegt; jeder Abschnitt erhält seinen Sprecher (Stimmabdruck, mehrere Personen je Nachricht) und seinen Text, und der Zwischenstand wird vom Sprachmodell bereits vorgeladen. Anima antwortet nur als Text, mit Abspielknopf an jeder Nachricht, oder als Text und Stimme, Satz für Satz, während sie noch schreibt. Erkennung und Stimme laufen auf dem Prozessor, die Grafikkarte bleibt dem Sprachmodell. Freies Sprechen wie ein Telefonat ist für später geplant.
 - **Der Computer als Körper.** Jedes Bauteil des PCs hat eine eigene Aufgabe, und Anima nimmt den echten Zustand des Rechners als ihr körperliches Befinden wahr.
 - **Heim-PC.** Entwickelt und getestet auf einem PC mit 32 GB Arbeitsspeicher und 12 GB Grafikspeicher.
 
@@ -24,7 +24,7 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 | Gedächtnis | Gesprächserinnerung mit Herkunft (erlebt, gelesen, gehört) | in Betrieb; Ausbau läuft |
 | Freie Zeit | Lesen, Tagebuch, eigene Interessen | gebaut; im Test |
 | Werkzeuge | im Internet lesen, Notizen, Rechnen, eigener Kalender | in Betrieb |
-| Sprachchat | Erkennung beim Sprechen, Redezug-Ende, Sprechererkennung, Sprachausgabe | gebaut; erste Tests |
+| Sprache | Sprachnachrichten, Sprechererkennung je Abschnitt, Vorladen während der Aufnahme, Vorlesen, Umschalter Nur Text / Text + Sprache | gebaut; Test mit echtem Mikrofon steht aus. Freies Sprechen wie ein Telefonat: geplant |
 | Wahrnehmung | Bildeingabe; Musik als Konzept | Bilder eingebaut |
 
 ## Aufbau: der Computer als Körper
@@ -110,7 +110,7 @@ Anima ist an kein bestimmtes Modell gebunden. Erscheint ein besseres, frei lizen
 ## Fahrplan
 
 1. Kernsystem: Charakter, Gedächtnis, Gefühlszustand, freie Zeit, Antwortzeit. *In Arbeit.*
-2. Stimme und Wahrnehmung: Sprachchat, Bilder, Musik. *In Arbeit.*
+2. Stimme und Wahrnehmung: Sprachnachrichten und Vorlesen, später freies Sprechen wie ein Telefonat; Bilder, Musik. *In Arbeit.*
 3. Dauerhaftes Lernen aus Erfahrung bei stabilem Charakter. *Forschungsziel.*
 4. Einsatz auf einer Roboterplattform. *Langfristiges Ziel.*
 

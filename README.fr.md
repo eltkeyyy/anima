@@ -11,7 +11,7 @@ Anima est un projet de recherche indépendant consacré à un personnage d'IA pe
 - **Émotions par pilotage des activations.** Les états émotionnels sont appliqués sous forme de vecteurs de pilotage à l'intérieur du modèle pendant la génération du texte, et non comme des instructions dans le prompt. Le comportement découle de l'état interne, sans règles de réaction écrites à la main.
 - **Temps libre autonome.** Sans intervention de l'utilisateur, Anima lit sur des sujets qu'elle choisit elle-même, tient un journal et réutilise ses découvertes dans les conversations suivantes. Un nouveau message interrompt cette activité immédiatement.
 - **Autocorrection sur un espace de travail séparé.** Anima travaille sur plusieurs contextes parallèles dans un ordre fixe : la conversation avec l'utilisateur passe toujours en premier, puis viennent l'autocorrection et son temps libre. Lorsque l'utilisateur signale une réponse comme fausse, elle la vérifie avec ses outils pendant la pause suivante et envoie une réponse améliorée. Si la réponse initiale résiste à la vérification, elle le dit en argumentant au lieu de simplement donner raison. Une réponse améliorée ne devient matériel d'apprentissage qu'après confirmation par l'utilisateur. Le passage d'un contexte à l'autre conserve leur état, rien n'est recalculé. *Implémenté ; pas encore testé en conversation réelle.* Le mécanisme général existe aussi comme projet séparé : [sidethought](https://github.com/eltkeyyy/sidethought).
-- **Chat vocal.** La parole est reconnue pendant que l'utilisateur parle encore. Le système détecte la fin d'un tour de parole, reconnaît les locuteurs connus et répond avec une voix de synthèse. La reconnaissance et la synthèse tournent sur le processeur, la carte graphique restant réservée au modèle de langage.
+- **Messages vocaux et lecture à voix haute.** Parler fonctionne comme un message vocal : enregistrer, arrêter, envoyer. L'enregistrement est découpé en segments pendant qu'il est encore en cours ; chaque segment reçoit son locuteur (empreinte vocale, plusieurs personnes par message) et son texte, et le résultat partiel est déjà pré-traité par le modèle de langage. Anima répond soit uniquement par écrit, avec un bouton de lecture sur chaque message, soit par écrit et à voix haute, phrase par phrase pendant qu'elle écrit encore. La reconnaissance et la synthèse tournent sur le processeur, la carte graphique restant réservée au modèle de langage. Une conversation libre comme un appel téléphonique est prévue pour plus tard.
 - **L'ordinateur comme corps.** Chaque composant du PC a sa propre tâche, et Anima perçoit l'état réel de la machine comme sa condition physique.
 - **Matériel grand public.** Développé et testé sur un PC avec 32 Go de RAM et une carte graphique de 12 Go.
 
@@ -24,7 +24,7 @@ Anima est un projet de recherche indépendant consacré à un personnage d'IA pe
 | Mémoire | mémoire des conversations qui indique si un élément a été vécu, lu ou entendu | en service ; en extension |
 | Temps libre autonome | lecture, journal, centres d'intérêt propres | construit ; en test |
 | Outils | lecture web, notes, calcul, agenda propre | en service |
-| Chat vocal | reconnaissance en continu, détection de fin de tour, reconnaissance du locuteur, sortie vocale | construit ; premiers tests |
+| Voix | messages vocaux, reconnaissance du locuteur par segment, pré-traitement pendant l'enregistrement, lecture à voix haute, choix texte seul / texte et voix | construit ; test avec un vrai microphone à venir. Conversation libre comme un appel : prévu |
 | Perception | entrée d'images ; musique à l'état de concept | images intégrées |
 
 ## Architecture : l'ordinateur comme corps
@@ -110,7 +110,7 @@ Anima n'est lié à aucun modèle particulier. Lorsqu'un meilleur modèle sous l
 ## Feuille de route
 
 1. Système central : caractère, mémoire, état émotionnel, temps libre, latence. *En cours.*
-2. Voix et perception : chat vocal, images, musique. *En cours.*
+2. Voix et perception : messages vocaux et lecture à voix haute, plus tard conversation libre comme un appel ; images, musique. *En cours.*
 3. Apprentissage durable à partir de l'expérience sans perte d'un caractère stable. *Objectif de recherche.*
 4. Intégration dans une plateforme robotique. *Objectif à long terme.*
 

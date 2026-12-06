@@ -11,7 +11,7 @@ Anima is an independent research project on a persistent AI character that runs 
 - **Emotion through activation steering.** Emotional states are applied as steering vectors inside the model while it generates text, not as instructions in the prompt. Behaviour follows from the internal state, without hand-written reaction rules.
 - **Autonomous idle time.** Without user input, Anima reads about topics of her own choice, keeps a diary and brings what she found into later conversations. A new message interrupts this immediately.
 - **Self-correction on a separate track.** Anima works on several parallel contexts with a fixed order: the conversation with the user always comes first, then self-correction, then her free time. When the user marks an answer as wrong, she re-checks it with her tools during the next pause and follows up with an improved answer. If the original answer holds up, she says so with reasons instead of simply agreeing. An improved answer only becomes training material after the user confirms it. Switching between the contexts keeps their state, nothing is recomputed. *Implemented; not yet tested in live conversation.* The general mechanism is also available as a separate project: [sidethought](https://github.com/eltkeyyy/sidethought).
-- **Voice chat.** Speech is recognised while the user is still talking. The system detects the end of a turn, recognises known speakers and answers with synthesised speech. Recognition and synthesis run on the CPU, leaving the GPU to the language model.
+- **Voice messages and read-aloud.** Speaking works like a voice message: record, stop, send. The recording is split into segments while it is still running; each segment gets its speaker (voice fingerprint, several people per message) and its text, and the partial result is already pre-processed by the language model. Anima answers as text only, with a play button on every message, or as text plus voice, spoken sentence by sentence while she is still writing. Recognition and synthesis run on the CPU, leaving the GPU to the language model. Free spoken conversation like a phone call is planned for later.
 - **The computer as a body.** Every part of the PC has its own task, and Anima perceives the real state of the machine as her physical condition.
 - **Consumer hardware.** Developed and tested on a PC with 32 GB RAM and a 12 GB graphics card.
 
@@ -24,7 +24,7 @@ Anima is an independent research project on a persistent AI character that runs 
 | Memory | conversation memory that records whether something was experienced, read or heard | in use; being extended |
 | Autonomous idle time | reading, diary, own interests | built; in testing |
 | Tools | web reading, notes, calculation, own calendar | in use |
-| Voice chat | streaming recognition, end-of-turn detection, speaker recognition, speech output | built; first tests |
+| Voice | voice messages, speaker recognition per segment, pre-processing during recording, read-aloud, text-only / text-plus-voice switch | built; not yet tested with a real microphone. Free conversation like a phone call: planned |
 | Perception | image input; music as a concept | images built in |
 
 ## Architecture: the computer as a body
@@ -110,7 +110,7 @@ Anima is not tied to one model. When a better openly licensed model that runs on
 ## Roadmap
 
 1. Core system: character, memory, emotional state, idle time, latency. *In progress.*
-2. Voice and perception: voice chat, images, music. *In progress.*
+2. Voice and perception: voice messages and read-aloud, later free conversation like a phone call; images, music. *In progress.*
 3. Long-term learning from experience without loss of a stable character. *Research goal.*
 4. Embodiment on a robotic platform. *Long-term goal.*
 
