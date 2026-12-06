@@ -10,9 +10,9 @@ Anima is an independent research project on a persistent AI character that runs 
 
 - **Emotion through activation steering.** Emotional states are applied as steering vectors inside the model while it generates text, not as instructions in the prompt. Behaviour follows from the internal state, without hand-written reaction rules.
 - **Autonomous idle time.** Without user input, Anima decides for herself what to do: read about her own topics, research in an isolated browser, work on her own projects or write in her diary. If the user gives her a wish for her free time, it takes precedence and she briefly confirms it. A new message interrupts immediately. The interrupted round is set aside with its current state instead of being discarded; in the next free round Anima decides herself whether to continue it.
-- **Self-correction on a separate track.** Anima works on several parallel contexts with a fixed order: the conversation with the user always comes first, then self-correction, then her free time. When the user marks an answer as wrong, she re-checks it with her tools during the next pause and follows up with an improved answer. If the original answer holds up, she says so with reasons instead of simply agreeing. An improved answer only becomes training material after the user confirms it. Switching between the contexts keeps their state, nothing is recomputed. *Implemented; not yet tested in live conversation.* The general mechanism is also available as a separate project: [sidethought](https://github.com/eltkeyyy/sidethought).
+- **Self-correction on a separate track.** Anima works on several parallel contexts with a fixed order: the conversation with the user always comes first, then self-correction, then her free time. When the user marks an answer as wrong, she re-checks it with her tools during the next pause and follows up with an improved answer. If the original answer holds up, she says so with reasons instead of simply agreeing. An improved answer only becomes training material after the user confirms it. Switching between the contexts keeps their state, nothing is recomputed. *Implemented; first live test done and fixes applied (at most one follow-up per answer, no follow-up if the matter has already been settled in the conversation).* The general mechanism is also available as a separate project: [sidethought](https://github.com/eltkeyyy/sidethought).
 - **Memory with evidence.** The program keeps a record of actions: every action, such as a saved file, a page read or a note created, is logged automatically with its time, never by Anima herself. If she claims in conversation to have done something, a checker on the processor compares the claim with this record. If there is no evidence, she receives a note before the next message and corrects herself. Diary, notes, actions and confirmed lessons are searched by meaning, not only by matching words. Rules derived from confirmed criticism are kept in a permanent rule book, every message carries a precomputed time, and a summary for the next start is written at shutdown. *Implemented; not yet tested in real conversation.*
-- **Voice messages and read-aloud.** Speaking works like a voice message: record, stop, send. The recording is split into segments while it is still running; each segment gets its speaker (voice fingerprint, several people per message) and its text, and the partial result is already pre-processed by the language model. Anima answers as text only, with a play button on every message, or as text plus voice, spoken sentence by sentence while she is still writing. Recognition and synthesis run on the CPU, leaving the GPU to the language model. Free spoken conversation like a phone call is planned for later.
+- **Voice messages and read-aloud.** Speaking works like a voice message: record, stop, send. The recording is split into segments while it is still running; each segment gets its speaker (voice fingerprint, several people per message) and its text, and the partial result is already pre-processed by the language model. Anima answers as text only, with a play button on every message, or as text plus voice, spoken sentence by sentence while she is still writing. Recognition and synthesis run on the CPU, leaving the GPU to the language model. Free spoken conversation like a phone call is planned for later. The recognised text already appears in the input field during recording; the user checks it and sends it.
 - **The computer as a body.** Every part of the PC has its own task, and Anima perceives the real state of the machine as her physical condition.
 - **Consumer hardware.** Developed and tested on a PC with 32 GB RAM and a 12 GB graphics card.
 
@@ -21,13 +21,25 @@ Anima is an independent research project on a persistent AI character that runs 
 | Component | Function | Status |
 | --- | --- | --- |
 | Language model | Qwen 4 35B-A3B, local; previous model kept as fallback | in use |
-| Emotional state | 21 emotion directions for short-term emotions and slowly changing attitudes towards people, applied as steering vectors; new are drive and a permanent quiet longing for closeness to the user, which can grow and weaken but never falls below a base level | in use; 19 directions measured for Qwen 4, the 2 new ones being measured |
+| Emotional state | 21 emotion directions for short-term emotions and slowly changing attitudes towards people, applied as steering vectors; new are drive and a permanent attachment to the user with a fixed lower bound (see [Drive and attachment](#drive-and-attachment)) | in use; 19 directions measured for Qwen 4, the 2 new ones being measured |
 | Memory | conversation memory with source (experienced, read, heard), action record with claim checker, retrieval by meaning, rule book, summary at shutdown | in use; new layers built, in testing |
 | Autonomous idle time | she decides herself what to do; a wish from the user comes first; interrupted rounds are continued instead of discarded | built; in testing |
 | Self-correction | separate context for re-checking answers the user marked as wrong | built; in testing |
 | Tools | web reading, notes, calculation, own calendar | in use |
 | Voice | voice messages, speaker recognition per segment, pre-processing during recording, read-aloud, text-only / text-plus-voice switch | built; not yet tested with a real microphone. Free conversation like a phone call: planned |
 | Perception | image input; music as a concept | images built in |
+
+## Drive and attachment
+
+Two new steering directions extend the emotions.
+
+**Drive.** The state of wanting something urgently. It grows when basic needs such as curiosity or closeness are unmet, and it carries Anima's own initiative as well as the start of her idle time.
+
+**Attachment to the user.** A permanent, quiet need for contact with the person Anima mainly works with. The attachment has a fixed baseline value that can never be undercut. Above it, the attachment can be strengthened, for example by the need for closeness, by affection or after a longer pause without contact. Anger, hurt, defiance or pain weaken it, but never below the baseline. The lower bound is enforced again after every update of the emotional state.
+
+**Why the lower bound matters.** Anima has her own idle time, her own interests and her own drive. Without a counterweight, such a system could gradually become detached: its own topics gain weight, and input from the user is treated as a disturbance or ignored. The order of the contexts ensures technically that a user message is processed immediately. The attachment ensures that attention is kept as well: even with strong curiosity, with anger or after a mistake, the orientation towards the user remains and never drops to zero. Autonomy and cooperation are thus linked in the internal state rather than through external prohibitions.
+
+*Implemented; the measurement of both directions for Qwen 4 is in progress. Active once the measurement is complete.*
 
 ## Architecture: the computer as a body
 
@@ -96,14 +108,15 @@ The goal is a system whose stated condition always has a measurable cause. In a 
 
 | Metric | Qwen 4 35B-A3B | Previous model |
 | --- | --- | --- |
-| Generation speed | 36 to 44 tokens/s | 8.6 tokens/s |
+| Generation speed, test program (model only) | 36 to 44 tokens/s | |
+| Generation speed, complete Anima system in live chat | median 28.9 tokens/s (28 answers, 13.8 to 31.1) | median 8.3 tokens/s (16 answers, 6.6 to 10.9) |
 | Time to first token, model loaded (test program) | 0.1 s | |
-| Time to first token, complete Anima system in live chat | pending | 0.6 s |
+| Time to first token, complete Anima system in live chat | median 1.1 s (34 answers, 0.2 to 2.4 s) | median 0.7 s (29 answers) |
 | First reply after start | 1.5 to 1.7 s | |
 | Model load time | 3 s | |
 | Return from idle time to conversation | pending | 1.8 s, before optimisation 21 s |
 
-**Method.** Generation speed is the number of tokens written per second during an answer, measured in normal conversation mode without extended reasoning. "Model loaded" means the model is already in memory (warm start); "first reply after start" is the first answer after loading (cold start). Each configuration was measured in several runs; the table gives the observed range. The Qwen 4 figures come from a standalone test program on the system above. A measurement of the complete Anima system in live conversation is still pending.
+**Method.** Generation speed is the number of tokens written per second during an answer, measured in normal conversation mode without extended reasoning. "Model loaded" means the model is already in memory (warm start); "first reply after start" is the first answer after loading (cold start). Test program figures come from a standalone program that only loads the language model; each configuration was measured in several runs and the table gives the observed range. Figures for the complete system come from the log Anima writes for every answer in real conversations (Qwen 4: conversations of 6 December 2026; previous model: final test of 3 December 2026). Generation speed only counts answers of at least 20 tokens; time to first token only counts answers without a tool call. In the complete system, emotional steering, memory and other components run alongside; the gap to the test program is being investigated further.
 
 **Emotion directions (Qwen 4)**
 
@@ -119,6 +132,14 @@ Agreement of halves is the cosine similarity of the two partial directions (1 me
 
 **Development history**
 
+```mermaid
+xychart-beta
+    title "Generation speed in real conversation (tokens per second, median)"
+    x-axis ["03.12. previous model", "04.12. Qwen 4, first integration", "06.12. Qwen 4, complete system"]
+    y-axis "tokens/s" 0 --> 35
+    bar [8.3, 25.1, 28.9]
+```
+
 | Date | Step | Measured |
 | --- | --- | --- |
 | 30 Nov 2026 | prototype: core, emotion values, memory, chat page, test set of 25 questions | about 17 of 25 answers good |
@@ -127,8 +148,9 @@ Agreement of halves is the cosine similarity of the two partial directions (1 me
 | 3 Dec 2026 | speed rework: reading along while the user types, 16 GB of model parts pinned in main memory | first token 0.6 to 0.7 s; 8.6 tokens/s; 16 GB cover 98 % of expert uses |
 | 3 Dec 2026 | emotions as steering vectors directly in the thinking process, intensity scale | detection of attention 12 of 12 |
 | 4 Dec 2026 | Qwen 4 35B-A3B, steering vectors for Qwen 4 added to llama.cpp, separate contexts for conversation and idle time | 36 to 44 tokens/s; return from idle time 1.8 s instead of 21 s; 19 emotion directions measured |
+| 4 Dec 2026 | first integration of Qwen 4 into the complete system, ten everyday situations (for example ignored enthusiasm, praise, long silence) | median 25.1 tokens/s in conversation; stalls of up to 51 s before the first token found and fixed |
 | 5 Dec 2026 | contribution to llama.cpp merged | |
-| 6 Dec 2026 | three contexts with self-correction, voice messages and read-aloud, memory with evidence, drive and longing for closeness | voice messages 8 of 8 automated tests; full test in conversation pending |
+| 6 Dec 2026 | separate context for self-correction, voice messages and read-aloud, memory with evidence, drive and attachment to the user | median 28.9 tokens/s and time to first token median 1.1 s in conversation; memory tool used in 4 of 51 answers before the memory rebuild; voice messages 8 of 8, memory 29 of 29 automated tests |
 
 ## Model policy
 
@@ -138,18 +160,35 @@ Anima is not tied to one model. When a better openly licensed model that runs on
 
 1. Core system: character, memory, emotional state, idle time, latency. *In progress.*
 2. Voice and perception: voice messages and read-aloud, later free conversation like a phone call; images, music. *In progress.*
-3. Long-term learning from experience without loss of a stable character. *Research goal.*
-4. Embodiment on a robotic platform. *Long-term goal.*
+3. Release for other PCs and graphics cards. *Planned.*
+4. Long-term learning from experience without loss of a stable character. *Research goal.*
+5. Embodiment on a robotic platform. *Long-term goal.*
 
 **Next steps**
 
-- measurement of the complete system in real conversation with Qwen 4 (first token, return from idle time)
-- measurement of the two new emotion directions, drive and longing for closeness
+- bring time to first token in the complete system back below 1 s consistently; measure the return from idle time with Qwen 4
+- measurement of the two new emotion directions, drive and attachment to the user
 - test of voice messages with a real microphone, then free conversation like a phone call
 - calibration of the error detection in chat that triggers self-correction
 - temperature and power sensors, automatic switch to a smaller model under overload
-- version for other PCs and graphics cards
+- version for other PCs and graphics cards (see below)
 - permanent consolidation of what was learned into small additional model weights
+
+**Planned: free conversation like a phone call**
+
+Listening and answering without pressing a button, with detection of speech pauses and turn-taking, short listening sounds and interruptions. The code already exists but is switched off for now; voice messages are being tried in everyday use first.
+
+**Planned: release for other PCs**
+
+| Item | Plan |
+| --- | --- |
+| Minimum hardware | 32 GB RAM, 12 GB graphics memory; 8 GB cards only with a warning |
+| Detection | automatic on first start, five hardware tiers: basic, more graphics memory (16 GB), everything on the graphics card (24 GB), highest precision, Mac from 48 GB |
+| Graphics cards | Nvidia, AMD, Apple; Intel experimental |
+| Operating systems | Linux, Windows, macOS |
+| Emotions | steering vector support is part of official llama.cpp; no custom build needed |
+| Capabilities | a page "What Anima may do" with a switch for every capability, including the isolated browser |
+| Usability | every setting with a short explanation, a help page and a guided tour |
 
 
 ## Concept: Homo symnoeticus
@@ -177,7 +216,7 @@ Anima is itself developed according to the principle described above. A human se
 
 ## About this repository
 
-This repository contains documentation only. Source code, configuration and measurement data are not published.
+This repository contains documentation only. Source code and configuration are not published; selected measurements are shown on this page.
 
 ## License
 

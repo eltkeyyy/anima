@@ -10,9 +10,9 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 
 - **Gefühle über Aktivierungssteuerung.** Gefühlszustände wirken als Steuervektoren (Richtungen im inneren Zahlenraum des Modells) direkt während der Textausgabe, nicht als Anweisung im Eingabetext. Das Verhalten folgt aus dem inneren Zustand, ohne festgeschriebene Reaktionsregeln.
 - **Eigenständige freie Zeit.** Ohne Eingabe entscheidet Anima selbst, was sie tut: zu eigenen Themen lesen, im abgeschotteten Browser recherchieren, an eigenen Projekten arbeiten oder Tagebuch schreiben. Gibt der Nutzer ihr einen Wunsch für ihre freie Zeit mit, geht dieser vor, und sie bestätigt ihn kurz. Eine neue Nachricht unterbricht sofort. Die unterbrochene Runde wird mit ihrem Stand beiseitegelegt, nicht verworfen; in der nächsten freien Runde entscheidet Anima selbst, ob sie daran weiterarbeitet.
-- **Selbstverbesserung auf eigenem Arbeitsplatz.** Anima arbeitet an mehreren getrennten Arbeitsplätzen mit fester Rangfolge: Das Gespräch mit dem Nutzer hat immer Vorrang, danach folgen Selbstverbesserung und freie Zeit. Markiert der Nutzer eine Antwort als falsch, prüft sie diese in der nächsten Pause mit ihren Werkzeugen nach und reicht eine bessere Antwort nach. Hält die ursprüngliche Antwort der Prüfung stand, sagt sie das begründet, statt einfach zuzustimmen. Eine verbesserte Antwort wird erst nach Bestätigung durch den Nutzer zu Lernmaterial. Beim Wechsel zwischen den Arbeitsplätzen bleibt der jeweilige Stand erhalten, es wird nichts neu berechnet. *Umgesetzt; im echten Gespräch noch nicht getestet.* Der allgemeine Mechanismus ist auch als eigenes Projekt verfügbar: [sidethought](https://github.com/eltkeyyy/sidethought).
+- **Selbstverbesserung auf eigenem Arbeitsplatz.** Anima arbeitet an mehreren getrennten Arbeitsplätzen mit fester Rangfolge: Das Gespräch mit dem Nutzer hat immer Vorrang, danach folgen Selbstverbesserung und freie Zeit. Markiert der Nutzer eine Antwort als falsch, prüft sie diese in der nächsten Pause mit ihren Werkzeugen nach und reicht eine bessere Antwort nach. Hält die ursprüngliche Antwort der Prüfung stand, sagt sie das begründet, statt einfach zuzustimmen. Eine verbesserte Antwort wird erst nach Bestätigung durch den Nutzer zu Lernmaterial. Beim Wechsel zwischen den Arbeitsplätzen bleibt der jeweilige Stand erhalten, es wird nichts neu berechnet. *Umgesetzt; erster Test im Gespräch durchgeführt, Korrekturen eingebaut (höchstens eine Nachbesserung je Antwort, keine Nachreichung, wenn die Sache im Gespräch schon geklärt ist).* Der allgemeine Mechanismus ist auch als eigenes Projekt verfügbar: [sidethought](https://github.com/eltkeyyy/sidethought).
 - **Gedächtnis mit Belegen.** Das Programm führt ein Taten-Buch: Jede Handlung, etwa eine gespeicherte Datei, eine gelesene Seite oder eine angelegte Notiz, wird automatisch mit Uhrzeit festgehalten, nie von Anima selbst. Behauptet sie im Gespräch, etwas getan zu haben, prüft ein Wächter auf dem Prozessor diese Aussage gegen das Taten-Buch. Fehlt der Beleg, erhält sie vor der nächsten Nachricht einen Hinweis und stellt es selbst richtig. Tagebuch, Notizen, Taten und bestätigte Lektionen werden nach Sinn durchsucht, nicht nur nach gleichen Wörtern. Regeln aus bestätigter Kritik stehen dauerhaft in einem Regelbuch, Zeitangaben stehen fertig ausgerechnet an jeder Nachricht, und beim Ausschalten entsteht eine Zusammenfassung für den nächsten Start. *Umgesetzt; im echten Gespräch noch nicht getestet.*
-- **Sprachnachrichten und Vorlesen.** Sprechen funktioniert wie eine Sprachnachricht: aufnehmen, beenden, senden. Schon während der Aufnahme wird der Ton in Abschnitte zerlegt; jeder Abschnitt erhält seinen Sprecher (Stimmabdruck, mehrere Personen je Nachricht) und seinen Text, und der Zwischenstand wird vom Sprachmodell bereits vorgeladen. Anima antwortet nur als Text, mit Abspielknopf an jeder Nachricht, oder als Text und Stimme, Satz für Satz, während sie noch schreibt. Erkennung und Stimme laufen auf dem Prozessor, die Grafikkarte bleibt dem Sprachmodell. Freies Sprechen wie ein Telefonat ist für später geplant.
+- **Sprachnachrichten und Vorlesen.** Sprechen funktioniert wie eine Sprachnachricht: aufnehmen, beenden, senden. Schon während der Aufnahme wird der Ton in Abschnitte zerlegt; jeder Abschnitt erhält seinen Sprecher (Stimmabdruck, mehrere Personen je Nachricht) und seinen Text, und der Zwischenstand wird vom Sprachmodell bereits vorgeladen. Anima antwortet nur als Text, mit Abspielknopf an jeder Nachricht, oder als Text und Stimme, Satz für Satz, während sie noch schreibt. Erkennung und Stimme laufen auf dem Prozessor, die Grafikkarte bleibt dem Sprachmodell. Freies Sprechen wie ein Telefonat ist für später geplant. Der erkannte Text erscheint schon während der Aufnahme im Eingabefeld; der Nutzer prüft ihn und schickt ihn selbst ab.
 - **Der Computer als Körper.** Jedes Bauteil des PCs hat eine eigene Aufgabe, und Anima nimmt den echten Zustand des Rechners als ihr körperliches Befinden wahr.
 - **Heim-PC.** Entwickelt und getestet auf einem PC mit 32 GB Arbeitsspeicher und 12 GB Grafikspeicher.
 
@@ -21,13 +21,25 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 | Baustein | Aufgabe | Stand |
 | --- | --- | --- |
 | Sprachmodell | Qwen 4 35B-A3B, lokal; bisheriges Modell als Rückfall | in Betrieb |
-| Gefühlszustand | 21 Gefühlsrichtungen für kurzfristige Gefühle und sich langsam ändernde Haltungen gegenüber Personen, als Steuervektoren; neu sind Drang und ein dauerhaftes leises Verlangen nach Nähe zum Nutzer, das stärker und schwächer werden kann, aber nie unter einen Grundwert fällt | in Betrieb; 19 Richtungen für Qwen 4 gemessen, die 2 neuen in Messung |
+| Gefühlszustand | 21 Gefühlsrichtungen für kurzfristige Gefühle und sich langsam ändernde Haltungen gegenüber Personen, als Steuervektoren; neu sind Drang und eine dauerhafte Bindung an den Nutzer mit fester Untergrenze (siehe [Drang und Bindung](#drang-und-bindung)) | in Betrieb; 19 Richtungen für Qwen 4 gemessen, die 2 neuen in Messung |
 | Gedächtnis | Gesprächserinnerung mit Herkunft (erlebt, gelesen, gehört), Taten-Buch mit Behauptungs-Wächter, Abruf nach Sinn, Regelbuch, Zusammenfassung beim Ausschalten | in Betrieb; neue Ebenen gebaut, im Test |
 | Freie Zeit | sie entscheidet selbst, was sie tut; ein Wunsch des Nutzers geht vor; unterbrochene Runden werden fortgesetzt statt verworfen | gebaut; im Test |
 | Selbstverbesserung | eigener Arbeitsplatz zum Nachprüfen von Antworten, die der Nutzer als falsch markiert hat | gebaut; im Test |
 | Werkzeuge | im Internet lesen, Notizen, Rechnen, eigener Kalender | in Betrieb |
 | Sprache | Sprachnachrichten, Sprechererkennung je Abschnitt, Vorladen während der Aufnahme, Vorlesen, Umschalter Nur Text / Text + Sprache | gebaut; Test mit echtem Mikrofon steht aus. Freies Sprechen wie ein Telefonat: geplant |
 | Wahrnehmung | Bildeingabe; Musik als Konzept | Bilder eingebaut |
+
+## Drang und Bindung
+
+Zwei neue Steuerrichtungen ergänzen die Gefühle.
+
+**Drang.** Der Zustand, etwas unbedingt zu wollen. Er wird stärker, wenn Grundbedürfnisse wie Neugier oder Nähe unerfüllt sind, und trägt Animas eigene Initiative sowie den Beginn ihrer freien Zeit.
+
+**Bindung an den Nutzer.** Ein dauerhaft vorhandenes, leises Bedürfnis nach Kontakt mit der Person, mit der Anima hauptsächlich zusammenarbeitet. Die Bindung hat einen festen Grundwert, der nie unterschritten werden kann. Darüber kann sie verstärkt werden, etwa durch das Bedürfnis nach Nähe, durch Zuneigung oder nach einer längeren Pause ohne Kontakt. Ärger, Kränkung, Trotz oder Schmerz schwächen sie ab, aber nie unter den Grundwert. Die Untergrenze wird nach jeder Verrechnung der Gefühle erneut durchgesetzt.
+
+**Warum die Untergrenze wichtig ist.** Anima hat eigene freie Zeit, eigene Interessen und einen eigenen Drang. Ohne Gegengewicht könnte sich ein solches System zunehmend verselbstständigen: Eigene Themen gewinnen an Gewicht, und Eingaben des Nutzers werden als Störung behandelt oder übergangen. Die Rangfolge der Arbeitsplätze sorgt technisch dafür, dass eine Nachricht des Nutzers sofort verarbeitet wird. Die Bindung sorgt dafür, dass auch die Zuwendung erhalten bleibt: Selbst bei starker Neugier, bei Ärger oder nach einem Fehler bleibt die Ausrichtung auf den Nutzer bestehen und fällt nie auf null. Eigenständigkeit und Zusammenarbeit werden so im inneren Zustand verbunden, nicht über äußere Verbote.
+
+*Umgesetzt; die Messung der beiden Richtungen für Qwen 4 läuft. Wirksam nach Abschluss der Messung.*
 
 ## Aufbau: der Computer als Körper
 
@@ -96,14 +108,15 @@ Ziel ist ein System, dessen geäußertes Befinden immer eine messbare Ursache ha
 
 | Messgröße | Qwen 4 35B-A3B | Bisheriges Modell |
 | --- | --- | --- |
-| Schreibtempo | 36 bis 44 Wortteile/s | 8,6 Wortteile/s |
+| Schreibtempo, Testprogramm (nur Modell) | 36 bis 44 Wortteile/s | |
+| Schreibtempo, gesamtes Anima-System im Gespräch | Median 28,9 Wortteile/s (28 Antworten, 13,8 bis 31,1) | Median 8,3 Wortteile/s (16 Antworten, 6,6 bis 10,9) |
 | Erstes Wort, Modell geladen (Testprogramm) | 0,1 s | |
-| Erstes Wort, gesamtes Anima-System im Gespräch | ausstehend | 0,6 s |
+| Erstes Wort, gesamtes Anima-System im Gespräch | Median 1,1 s (34 Antworten, 0,2 bis 2,4 s) | Median 0,7 s (29 Antworten) |
 | Erste Antwort nach dem Start | 1,5 bis 1,7 s | |
 | Ladezeit des Modells | 3 s | |
 | Rückkehr aus der freien Zeit ins Gespräch | ausstehend | 1,8 s, vor der Optimierung 21 s |
 
-**Messweise.** Das Schreibtempo ist die Zahl der Wortteile (Tokens), die pro Sekunde während einer Antwort geschrieben werden, gemessen im normalen Gesprächsmodus ohne ausführliches Nachdenken. „Modell geladen“ heißt, das Modell liegt bereits im Speicher (Warmstart); „erste Antwort nach dem Start“ ist die erste Antwort nach dem Laden (Kaltstart). Jede Einstellung wurde in mehreren Durchläufen gemessen; angegeben ist die beobachtete Spanne. Die Werte für Qwen 4 stammen aus einem eigenständigen Testprogramm auf dem oben genannten System. Die Messung des gesamten Anima-Systems im laufenden Gespräch steht noch aus.
+**Messweise.** Das Schreibtempo ist die Zahl der Wortteile (Tokens), die pro Sekunde während einer Antwort geschrieben werden, gemessen im normalen Gesprächsmodus ohne ausführliches Nachdenken. „Modell geladen“ heißt, das Modell liegt bereits im Speicher (Warmstart); „erste Antwort nach dem Start“ ist die erste Antwort nach dem Laden (Kaltstart). Die Werte des Testprogramms stammen aus einem eigenständigen Programm, das nur das Sprachmodell lädt; jede Einstellung wurde in mehreren Durchläufen gemessen, angegeben ist die beobachtete Spanne. Die Werte des Gesamtsystems stammen aus dem Protokoll, das Anima zu jeder Antwort im echten Gespräch schreibt (Qwen 4: Gespräche vom 6. Dezember 2026; bisheriges Modell: Abschlusstest vom 3. Dezember 2026). Beim Schreibtempo zählen nur Antworten ab 20 Wortteilen, beim ersten Wort nur Antworten ohne Werkzeugaufruf. Im Gesamtsystem laufen Gefühlslenkung, Gedächtnis und weitere Bausteine mit; der Abstand zum Testprogramm wird weiter untersucht.
 
 **Gefühlsrichtungen (Qwen 4)**
 
@@ -119,6 +132,14 @@ Jede Gefühlsrichtung wird aus Beispielpaaren gemessen: dieselbe Nachricht des N
 
 **Entwicklungsverlauf**
 
+```mermaid
+xychart-beta
+    title "Schreibtempo im echten Gespräch (Wortteile pro Sekunde, Median)"
+    x-axis ["03.12. bisheriges Modell", "04.12. Qwen 4, erster Einbau", "06.12. Qwen 4, Gesamtsystem"]
+    y-axis "Wortteile/s" 0 --> 35
+    bar [8.3, 25.1, 28.9]
+```
+
 | Datum | Schritt | Gemessen |
 | --- | --- | --- |
 | 30.11.2026 | Prototyp: Kern, Gefühlswerte, Gedächtnis, Chatseite, Prüfset mit 25 Fragen | etwa 17 von 25 Antworten gut |
@@ -127,8 +148,9 @@ Jede Gefühlsrichtung wird aus Beispielpaaren gemessen: dieselbe Nachricht des N
 | 03.12.2026 | Tempo-Umbau: Mitlesen beim Tippen, 16 GB Modellteile fest im Arbeitsspeicher | erstes Wort 0,6 bis 0,7 s; 8,6 Wortteile/s; 16 GB decken 98 % der Experteneinsätze |
 | 03.12.2026 | Gefühle als Steuervektoren direkt im Denken, Intensitätsskala | Erkennung von Zuwendung 12 von 12 |
 | 04.12.2026 | Qwen 4 35B-A3B, Steuervektoren für Qwen 4 in llama.cpp ergänzt, getrennte Arbeitsplätze für Gespräch und freie Zeit | 36 bis 44 Wortteile/s; Rückkehr aus der freien Zeit 1,8 s statt 21 s; 19 Gefühlsrichtungen gemessen |
+| 04.12.2026 | erster Einbau von Qwen 4 in das Gesamtsystem, zehn Alltagssituationen (zum Beispiel übergangene Begeisterung, Lob, lange Stille) | Median 25,1 Wortteile/s im Gespräch; Hänger bis 51 s vor dem ersten Wort gefunden und behoben |
 | 05.12.2026 | Beitrag zu llama.cpp übernommen | |
-| 06.12.2026 | drei Arbeitsplätze mit Selbstverbesserung, Sprachnachrichten und Vorlesen, Gedächtnis mit Belegen, Drang und Verlangen nach Nähe | Sprachnachrichten 8 von 8 automatischen Tests; Gesamttest im Gespräch ausstehend |
+| 06.12.2026 | eigener Arbeitsplatz für Selbstverbesserung, Sprachnachrichten und Vorlesen, Gedächtnis mit Belegen, Drang und Bindung an den Nutzer | Median 28,9 Wortteile/s und erstes Wort Median 1,1 s im Gespräch; Erinnerungswerkzeug vor dem Gedächtnisumbau in 4 von 51 Antworten genutzt; Sprachnachrichten 8 von 8, Gedächtnis 29 von 29 automatischen Tests |
 
 ## Modellwahl
 
@@ -138,18 +160,35 @@ Anima ist an kein bestimmtes Modell gebunden. Erscheint ein besseres, frei lizen
 
 1. Kernsystem: Charakter, Gedächtnis, Gefühlszustand, freie Zeit, Antwortzeit. *In Arbeit.*
 2. Stimme und Wahrnehmung: Sprachnachrichten und Vorlesen, später freies Sprechen wie ein Telefonat; Bilder, Musik. *In Arbeit.*
-3. Dauerhaftes Lernen aus Erfahrung bei stabilem Charakter. *Forschungsziel.*
-4. Einsatz auf einer Roboterplattform. *Langfristiges Ziel.*
+3. Fassung für andere PCs und Grafikkarten. *Geplant.*
+4. Dauerhaftes Lernen aus Erfahrung bei stabilem Charakter. *Forschungsziel.*
+5. Einsatz auf einer Roboterplattform. *Langfristiges Ziel.*
 
 **Nächste Schritte**
 
-- Messung des gesamten Systems im echten Gespräch mit Qwen 4 (erstes Wort, Rückkehr aus der freien Zeit)
-- Messung der beiden neuen Gefühlsrichtungen Drang und Verlangen nach Nähe
+- erstes Wort im Gesamtsystem wieder dauerhaft unter 1 s bringen; Rückkehr aus der freien Zeit mit Qwen 4 messen
+- Messung der beiden neuen Gefühlsrichtungen Drang und Bindung an den Nutzer
 - Test der Sprachnachrichten mit echtem Mikrofon, danach freies Sprechen wie ein Telefonat
 - Eichung der Fehlererkennung im Chat, die die Selbstverbesserung auslöst
 - Temperatur- und Leistungssensoren, automatischer Wechsel auf ein kleineres Modell bei Überlastung
-- Fassung für weitere PCs und Grafikkarten
+- Fassung für weitere PCs und Grafikkarten (siehe unten)
 - dauerhafte Festigung von Gelerntem in kleinen Zusatzgewichten des Modells
+
+**Geplant: freies Sprechen wie ein Telefonat**
+
+Zuhören und Antworten ohne Knopfdruck, mit Erkennung von Sprechpausen und Redezügen, kurzen Zuhörlauten und Unterbrechungen. Der Code dafür existiert bereits, ist aber bis auf Weiteres abgeschaltet; zuerst werden Sprachnachrichten im Alltag erprobt.
+
+**Geplant: Fassung für andere PCs**
+
+| Punkt | Plan |
+| --- | --- |
+| Mindestausstattung | 32 GB Arbeitsspeicher, 12 GB Grafikspeicher; Karten mit 8 GB nur mit Warnung |
+| Erkennung | automatisch beim ersten Start, fünf Ausstattungsstufen: Grundausstattung, mehr Grafikspeicher (16 GB), alles auf der Grafikkarte (24 GB), höchste Genauigkeit, Mac ab 48 GB |
+| Grafikkarten | Nvidia, AMD, Apple; Intel als Versuch |
+| Betriebssysteme | Linux, Windows, macOS |
+| Gefühle | die Steuervektor-Unterstützung ist Teil des offiziellen llama.cpp, ein eigener Sonderbau ist nicht nötig |
+| Fähigkeiten | eine Seite „Was Anima darf“ mit einem Schalter für jede Fähigkeit, auch für den abgeschotteten Browser |
+| Bedienung | jede Einstellung mit kurzer Erklärung, Hilfeseite und Rundgang |
 
 
 ## Konzept: Homo symnoeticus
@@ -177,7 +216,7 @@ Anima wird selbst nach dem beschriebenen Prinzip entwickelt. Ein Mensch gibt die
 
 ## Über dieses Repository
 
-Dieses Repository enthält nur Dokumentation. Programmcode, Einstellungen und Messdaten werden nicht veröffentlicht.
+Dieses Repository enthält nur Dokumentation. Programmcode und Einstellungen werden nicht veröffentlicht; ausgewählte Messwerte stehen auf dieser Seite.
 
 ## Lizenz
 
