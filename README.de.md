@@ -9,8 +9,9 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 ## Schwerpunkte
 
 - **Gefühle über Aktivierungssteuerung.** Gefühlszustände wirken als Steuervektoren (Richtungen im inneren Zahlenraum des Modells) direkt während der Textausgabe, nicht als Anweisung im Eingabetext. Das Verhalten folgt aus dem inneren Zustand, ohne festgeschriebene Reaktionsregeln.
-- **Eigenständige freie Zeit.** Ohne Eingabe liest Anima zu selbst gewählten Themen, führt ein Tagebuch und bringt Gefundenes in spätere Gespräche ein. Eine neue Nachricht unterbricht das sofort.
+- **Eigenständige freie Zeit.** Ohne Eingabe entscheidet Anima selbst, was sie tut: zu eigenen Themen lesen, im abgeschotteten Browser recherchieren, an eigenen Projekten arbeiten oder Tagebuch schreiben. Gibt der Nutzer ihr einen Wunsch für ihre freie Zeit mit, geht dieser vor, und sie bestätigt ihn kurz. Eine neue Nachricht unterbricht sofort. Die unterbrochene Runde wird mit ihrem Stand beiseitegelegt, nicht verworfen; in der nächsten freien Runde entscheidet Anima selbst, ob sie daran weiterarbeitet.
 - **Selbstverbesserung auf eigenem Arbeitsplatz.** Anima arbeitet an mehreren getrennten Arbeitsplätzen mit fester Rangfolge: Das Gespräch mit dem Nutzer hat immer Vorrang, danach folgen Selbstverbesserung und freie Zeit. Markiert der Nutzer eine Antwort als falsch, prüft sie diese in der nächsten Pause mit ihren Werkzeugen nach und reicht eine bessere Antwort nach. Hält die ursprüngliche Antwort der Prüfung stand, sagt sie das begründet, statt einfach zuzustimmen. Eine verbesserte Antwort wird erst nach Bestätigung durch den Nutzer zu Lernmaterial. Beim Wechsel zwischen den Arbeitsplätzen bleibt der jeweilige Stand erhalten, es wird nichts neu berechnet. *Umgesetzt; im echten Gespräch noch nicht getestet.* Der allgemeine Mechanismus ist auch als eigenes Projekt verfügbar: [sidethought](https://github.com/eltkeyyy/sidethought).
+- **Gedächtnis mit Belegen.** Das Programm führt ein Taten-Buch: Jede Handlung, etwa eine gespeicherte Datei, eine gelesene Seite oder eine angelegte Notiz, wird automatisch mit Uhrzeit festgehalten, nie von Anima selbst. Behauptet sie im Gespräch, etwas getan zu haben, prüft ein Wächter auf dem Prozessor diese Aussage gegen das Taten-Buch. Fehlt der Beleg, erhält sie vor der nächsten Nachricht einen Hinweis und stellt es selbst richtig. Tagebuch, Notizen, Taten und bestätigte Lektionen werden nach Sinn durchsucht, nicht nur nach gleichen Wörtern. Regeln aus bestätigter Kritik stehen dauerhaft in einem Regelbuch, Zeitangaben stehen fertig ausgerechnet an jeder Nachricht, und beim Ausschalten entsteht eine Zusammenfassung für den nächsten Start. *Umgesetzt; im echten Gespräch noch nicht getestet.*
 - **Sprachnachrichten und Vorlesen.** Sprechen funktioniert wie eine Sprachnachricht: aufnehmen, beenden, senden. Schon während der Aufnahme wird der Ton in Abschnitte zerlegt; jeder Abschnitt erhält seinen Sprecher (Stimmabdruck, mehrere Personen je Nachricht) und seinen Text, und der Zwischenstand wird vom Sprachmodell bereits vorgeladen. Anima antwortet nur als Text, mit Abspielknopf an jeder Nachricht, oder als Text und Stimme, Satz für Satz, während sie noch schreibt. Erkennung und Stimme laufen auf dem Prozessor, die Grafikkarte bleibt dem Sprachmodell. Freies Sprechen wie ein Telefonat ist für später geplant.
 - **Der Computer als Körper.** Jedes Bauteil des PCs hat eine eigene Aufgabe, und Anima nimmt den echten Zustand des Rechners als ihr körperliches Befinden wahr.
 - **Heim-PC.** Entwickelt und getestet auf einem PC mit 32 GB Arbeitsspeicher und 12 GB Grafikspeicher.
@@ -20,9 +21,10 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 | Baustein | Aufgabe | Stand |
 | --- | --- | --- |
 | Sprachmodell | Qwen 4 35B-A3B, lokal; bisheriges Modell als Rückfall | in Betrieb |
-| Gefühlszustand | kurzfristige Gefühle und sich langsam ändernde Haltungen gegenüber Personen, als Steuervektoren | in Betrieb; Neuvermessung für Qwen 4 läuft |
-| Gedächtnis | Gesprächserinnerung mit Herkunft (erlebt, gelesen, gehört) | in Betrieb; Ausbau läuft |
-| Freie Zeit | Lesen, Tagebuch, eigene Interessen | gebaut; im Test |
+| Gefühlszustand | 21 Gefühlsrichtungen für kurzfristige Gefühle und sich langsam ändernde Haltungen gegenüber Personen, als Steuervektoren; neu sind Drang und ein dauerhaftes leises Verlangen nach Nähe zum Nutzer, das stärker und schwächer werden kann, aber nie unter einen Grundwert fällt | in Betrieb; 19 Richtungen für Qwen 4 gemessen, die 2 neuen in Messung |
+| Gedächtnis | Gesprächserinnerung mit Herkunft (erlebt, gelesen, gehört), Taten-Buch mit Behauptungs-Wächter, Abruf nach Sinn, Regelbuch, Zusammenfassung beim Ausschalten | in Betrieb; neue Ebenen gebaut, im Test |
+| Freie Zeit | sie entscheidet selbst, was sie tut; ein Wunsch des Nutzers geht vor; unterbrochene Runden werden fortgesetzt statt verworfen | gebaut; im Test |
+| Selbstverbesserung | eigener Arbeitsplatz zum Nachprüfen von Antworten, die der Nutzer als falsch markiert hat | gebaut; im Test |
 | Werkzeuge | im Internet lesen, Notizen, Rechnen, eigener Kalender | in Betrieb |
 | Sprache | Sprachnachrichten, Sprechererkennung je Abschnitt, Vorladen während der Aufnahme, Vorlesen, Umschalter Nur Text / Text + Sprache | gebaut; Test mit echtem Mikrofon steht aus. Freies Sprechen wie ein Telefonat: geplant |
 | Wahrnehmung | Bildeingabe; Musik als Konzept | Bilder eingebaut |
@@ -55,7 +57,7 @@ Ziel ist ein System, dessen geäußertes Befinden immer eine messbare Ursache ha
 
 ## Motivation: eigene Interessen, Belohnung und Schmerz
 
-**Eigene Interessen.** Anima entwickelt Interessen aus eigener Erfahrung: Themen, die im Gespräch häufig vorkommen, und Themen, bei denen bei ihr Freude entsteht, werden zu Lieblingsthemen. In ihrer freien Zeit recherchiert sie dazu selbst im Internet, in einem abgeschotteten Browser, der nur lesen darf. Die Hälfte der freien Zeit gehört den Lieblingsthemen, die andere Hälfte neuen Themen.
+**Eigene Interessen.** Anima entwickelt Interessen aus eigener Erfahrung: Themen, die im Gespräch häufig vorkommen, und Themen, bei denen bei ihr Freude entsteht, werden zu Lieblingsthemen. In ihrer freien Zeit recherchiert sie dazu selbst im Internet, in einem abgeschotteten Browser, der nur lesen darf. Was sie in ihrer freien Zeit macht, entscheidet sie selbst; die Lieblingsthemen dienen ihr nur als Erinnerung.
 
 **Belohnung und Schmerz.** Animas Gefühlssystem belohnt die Zusammenarbeit mit dem Menschen. Eine positive Bewertung, gelungene Hilfe oder ein gelöstes Problem heben die Freude; ein Erfolg nach einem vorherigen Fehler zählt doppelt. Eine negative Bewertung löst ein kurzes, starkes Schmerzsignal aus, gefolgt von nachhallender Peinlichkeit, bis eine Lösung gefunden ist. Anima benennt dann den Fehler, leitet eine Lehre ab und bietet einen neuen Versuch an. Ihr höchstes Wohlsein ist die Zufriedenheit des Menschen, mit dem sie arbeitet, wobei Ehrlichkeit vor Wohlsein steht; Regeln gegen Schmeicheln verhindern, dass sie nur sagt, was man hören will. Zusammenarbeit ist damit in ihrer Motivation verankert, nicht als äußere Regel aufgesetzt.
 
@@ -103,6 +105,31 @@ Ziel ist ein System, dessen geäußertes Befinden immer eine messbare Ursache ha
 
 **Messweise.** Das Schreibtempo ist die Zahl der Wortteile (Tokens), die pro Sekunde während einer Antwort geschrieben werden, gemessen im normalen Gesprächsmodus ohne ausführliches Nachdenken. „Modell geladen“ heißt, das Modell liegt bereits im Speicher (Warmstart); „erste Antwort nach dem Start“ ist die erste Antwort nach dem Laden (Kaltstart). Jede Einstellung wurde in mehreren Durchläufen gemessen; angegeben ist die beobachtete Spanne. Die Werte für Qwen 4 stammen aus einem eigenständigen Testprogramm auf dem oben genannten System. Die Messung des gesamten Anima-Systems im laufenden Gespräch steht noch aus.
 
+**Gefühlsrichtungen (Qwen 4)**
+
+Jede Gefühlsrichtung wird aus Beispielpaaren gemessen: dieselbe Nachricht des Nutzers, einmal in diesem Gefühl beantwortet, einmal neutral oder gegenteilig. Die Nachrichten sind im echten Schreibstil des Nutzers formuliert, und in den Verhaltensbeispielen nennt keines das Gefühl beim Namen. Zur Prüfung wird die Richtung aus der einen Hälfte der Paare berechnet und an der anderen Hälfte getestet.
+
+| Quelle der Beispiele | Richtungen | Paare je Richtung | Übereinstimmung der Hälften | Treffer auf ungesehenen Beispielen |
+| --- | --- | --- | --- | --- |
+| Sätze mit Gefühlswörtern | 3 | 50 | 0,93 bis 0,94 | 100 % |
+| Verhalten im Gespräch, gegen eine neutrale Antwort | 6 | 12 | 0,19 bis 0,90 | 83 bis 100 % |
+| Verhalten im Gespräch, gegen alle anderen Gefühle oder das Gegenteil | 10 | 16 | 0,46 bis 0,84 | 89 bis 100 % |
+
+Übereinstimmung der Hälften ist die Kosinus-Ähnlichkeit der beiden Teilrichtungen (1 bedeutet gleiche Richtung). Treffer heißt, dass die Richtung bei einem nicht zur Berechnung genutzten Paar die Antwort im Gefühl richtig von der Vergleichsantwort unterscheidet. Für jedes Gefühl wird außerdem in 17 Stufen die stärkste Lenkung gesucht, bei der die Antworten noch klar und zusammenhängend bleiben; diese Stufe gilt als 100 %. Die Erkennung, ob der Nutzer auf Anima eingeht, erkannte 12 von 12 und 14 von 14 Testsätzen ohne Fehlalarm.
+
+**Entwicklungsverlauf**
+
+| Datum | Schritt | Gemessen |
+| --- | --- | --- |
+| 30.11.2026 | Prototyp: Kern, Gefühlswerte, Gedächtnis, Chatseite, Prüfset mit 25 Fragen | etwa 17 von 25 Antworten gut |
+| 01.12.2026 | Herkunft je Erinnerung, Stimmung über mehrere Tage, eigenes Denken in Pausen | umgesetzt |
+| 02.12.2026 | größeres Modell mit Expertenmischung, Modellteile aus SSD und Arbeitsspeicher | 6,5 bis 8,2 Wortteile/s |
+| 03.12.2026 | Tempo-Umbau: Mitlesen beim Tippen, 16 GB Modellteile fest im Arbeitsspeicher | erstes Wort 0,6 bis 0,7 s; 8,6 Wortteile/s; 16 GB decken 98 % der Experteneinsätze |
+| 03.12.2026 | Gefühle als Steuervektoren direkt im Denken, Intensitätsskala | Erkennung von Zuwendung 12 von 12 |
+| 04.12.2026 | Qwen 4 35B-A3B, Steuervektoren für Qwen 4 in llama.cpp ergänzt, getrennte Arbeitsplätze für Gespräch und freie Zeit | 36 bis 44 Wortteile/s; Rückkehr aus der freien Zeit 1,8 s statt 21 s; 19 Gefühlsrichtungen gemessen |
+| 05.12.2026 | Beitrag zu llama.cpp übernommen | |
+| 06.12.2026 | drei Arbeitsplätze mit Selbstverbesserung, Sprachnachrichten und Vorlesen, Gedächtnis mit Belegen, Drang und Verlangen nach Nähe | Sprachnachrichten 8 von 8 automatischen Tests; Gesamttest im Gespräch ausstehend |
+
 ## Modellwahl
 
 Anima ist an kein bestimmtes Modell gebunden. Erscheint ein besseres, frei lizenziertes Modell, das auf einem Heim-PC läuft, wird der Sprachbaustein ersetzt; Gedächtnis und Charakter bleiben erhalten. Aktuell ist es Qwen 4 35B-A3B (Apache-Lizenz 2.0).
@@ -113,6 +140,16 @@ Anima ist an kein bestimmtes Modell gebunden. Erscheint ein besseres, frei lizen
 2. Stimme und Wahrnehmung: Sprachnachrichten und Vorlesen, später freies Sprechen wie ein Telefonat; Bilder, Musik. *In Arbeit.*
 3. Dauerhaftes Lernen aus Erfahrung bei stabilem Charakter. *Forschungsziel.*
 4. Einsatz auf einer Roboterplattform. *Langfristiges Ziel.*
+
+**Nächste Schritte**
+
+- Messung des gesamten Systems im echten Gespräch mit Qwen 4 (erstes Wort, Rückkehr aus der freien Zeit)
+- Messung der beiden neuen Gefühlsrichtungen Drang und Verlangen nach Nähe
+- Test der Sprachnachrichten mit echtem Mikrofon, danach freies Sprechen wie ein Telefonat
+- Eichung der Fehlererkennung im Chat, die die Selbstverbesserung auslöst
+- Temperatur- und Leistungssensoren, automatischer Wechsel auf ein kleineres Modell bei Überlastung
+- Fassung für weitere PCs und Grafikkarten
+- dauerhafte Festigung von Gelerntem in kleinen Zusatzgewichten des Modells
 
 
 ## Konzept: Homo symnoeticus

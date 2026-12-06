@@ -9,8 +9,9 @@ Anima es un proyecto de investigación independiente sobre un personaje de IA pe
 ## Puntos clave
 
 - **Emociones mediante dirección de activaciones.** Los estados emocionales se aplican como vectores de dirección dentro del modelo mientras genera texto, no como instrucciones en el prompt. El comportamiento surge del estado interno, sin reglas de reacción escritas a mano.
-- **Tiempo libre autónomo.** Sin intervención del usuario, Anima lee sobre temas que elige ella misma, escribe un diario y aporta lo encontrado en conversaciones posteriores. Un mensaje nuevo lo interrumpe de inmediato.
+- **Tiempo libre autónomo.** Sin intervención del usuario, Anima decide por sí misma qué hacer: leer sobre sus propios temas, investigar en un navegador aislado, trabajar en proyectos propios o escribir en su diario. Si el usuario le da un deseo para su tiempo libre, este tiene prioridad y ella lo confirma brevemente. Un mensaje nuevo lo interrumpe de inmediato. La ronda interrumpida se aparta con su estado actual en lugar de descartarse; en la siguiente ronda libre Anima decide si la continúa.
 - **Autocorrección en un espacio de trabajo propio.** Anima trabaja en varios contextos paralelos con un orden fijo: la conversación con el usuario siempre tiene prioridad, después vienen la autocorrección y su tiempo libre. Cuando el usuario marca una respuesta como incorrecta, ella la revisa con sus herramientas en la siguiente pausa y envía una respuesta mejorada. Si la respuesta original resiste la revisión, lo dice con argumentos en lugar de simplemente dar la razón. Una respuesta mejorada solo se convierte en material de aprendizaje cuando el usuario la confirma. Al cambiar entre los contextos se conserva su estado y no se recalcula nada. *Implementado; aún no probado en conversación real.* El mecanismo general también está disponible como proyecto independiente: [sidethought](https://github.com/eltkeyyy/sidethought).
+- **Memoria con pruebas.** El programa lleva un registro de acciones: cada acción, como un archivo guardado, una página leída o una nota creada, se anota automáticamente con su hora, nunca por la propia Anima. Si en la conversación afirma haber hecho algo, un verificador en el procesador compara la afirmación con ese registro. Si falta la prueba, recibe un aviso antes del siguiente mensaje y se corrige ella misma. El diario, las notas, las acciones y las lecciones confirmadas se buscan por significado, no solo por palabras iguales. Las reglas derivadas de críticas confirmadas quedan en un libro de reglas permanente, cada mensaje lleva la hora ya calculada y al apagar se escribe un resumen para el siguiente arranque. *Implementado; aún sin probar en una conversación real.*
 - **Mensajes de voz y lectura en voz alta.** Hablar funciona como un mensaje de voz: grabar, detener, enviar. La grabación se divide en segmentos mientras aún está en curso; cada segmento recibe su hablante (huella de voz, varias personas por mensaje) y su texto, y el resultado parcial ya lo procesa el modelo de lenguaje por adelantado. Anima responde solo con texto, con un botón de reproducción en cada mensaje, o con texto y voz, frase a frase mientras todavía escribe. Reconocimiento y síntesis funcionan en el procesador; la GPU queda para el modelo de lenguaje. La conversación libre como una llamada telefónica está prevista para más adelante.
 - **El ordenador como cuerpo.** Cada pieza del PC tiene su propia tarea, y Anima percibe el estado real de la máquina como su condición física.
 - **Hardware doméstico.** Desarrollado y probado en un PC con 32 GB de RAM y una tarjeta gráfica de 12 GB.
@@ -20,9 +21,10 @@ Anima es un proyecto de investigación independiente sobre un personaje de IA pe
 | Componente | Función | Estado |
 | --- | --- | --- |
 | Modelo de lenguaje | Qwen 4 35B-A3B, local; el modelo anterior se mantiene como respaldo | en uso |
-| Estado emocional | emociones a corto plazo y actitudes hacia personas que cambian despacio, como vectores de dirección | en uso; nueva medición para Qwen 4 en curso |
-| Memoria | memoria de conversaciones con su origen (vivido, leído, oído) | en uso; en ampliación |
-| Tiempo libre | lectura, diario, intereses propios | construido; en pruebas |
+| Estado emocional | 21 direcciones emocionales para emociones a corto plazo y actitudes hacia personas que cambian despacio, como vectores de dirección; nuevos son el impulso y un deseo constante y discreto de cercanía con el usuario, que puede crecer y debilitarse pero nunca baja de un nivel base | en uso; 19 direcciones medidas para Qwen 4, las 2 nuevas en medición |
+| Memoria | memoria de conversaciones con su origen (vivido, leído, oído), registro de acciones con verificador de afirmaciones, búsqueda por significado, libro de reglas, resumen al apagar | en uso; nuevas capas construidas, en pruebas |
+| Tiempo libre | decide ella misma qué hacer; el deseo del usuario tiene prioridad; las rondas interrumpidas se continúan en lugar de descartarse | construido; en pruebas |
+| Autocorrección | espacio de trabajo propio para revisar respuestas que el usuario marcó como incorrectas | construido; en pruebas |
 | Herramientas | lectura web, notas, cálculo, calendario propio | en uso |
 | Voz | mensajes de voz, reconocimiento de hablante por segmento, preprocesado durante la grabación, lectura en voz alta, selector solo texto / texto y voz | construido; falta la prueba con micrófono real. Conversación libre como una llamada: previsto |
 | Percepción | entrada de imágenes; música como concepto | imágenes integradas |
@@ -55,7 +57,7 @@ El objetivo es un sistema cuyo estado declarado tenga siempre una causa medible.
 
 ## Motivación: intereses propios, recompensa y dolor
 
-**Intereses propios.** Anima desarrolla intereses a partir de su propia experiencia: los temas que aparecen a menudo en las conversaciones y los que le producen alegría se convierten en favoritos. En su tiempo libre investiga sobre ellos en internet por sí misma, en un navegador aislado con acceso solo de lectura. La mitad de su tiempo libre se dedica a temas favoritos y la otra mitad a temas nuevos.
+**Intereses propios.** Anima desarrolla intereses a partir de su propia experiencia: los temas que aparecen a menudo en las conversaciones y los que le producen alegría se convierten en favoritos. En su tiempo libre investiga sobre ellos en internet por sí misma, en un navegador aislado con acceso solo de lectura. Lo que hace en su tiempo libre lo decide ella misma; los temas favoritos solo le sirven de recordatorio.
 
 **Recompensa y dolor.** El sistema emocional de Anima recompensa la colaboración con el ser humano. Una valoración positiva, una ayuda lograda o un problema resuelto aumentan la alegría; un éxito tras un error previo cuenta el doble. Una valoración negativa provoca una señal de dolor breve e intensa, seguida de una vergüenza que persiste hasta encontrar una solución. Anima nombra entonces el error, extrae una lección y ofrece un nuevo intento. Su mayor bienestar es la satisfacción de la persona con la que trabaja, con la honestidad por encima del bienestar; unas reglas contra la adulación evitan que se limite a decir lo que la gente quiere oír. La colaboración está así anclada en su motivación, no añadida como regla externa.
 
@@ -103,6 +105,31 @@ El objetivo es un sistema cuyo estado declarado tenga siempre una causa medible.
 
 **Método.** La velocidad de generación es el número de tokens escritos por segundo durante una respuesta, medida en modo de conversación normal sin razonamiento extendido. «Modelo cargado» significa que el modelo ya está en memoria (arranque en caliente); «primera respuesta tras el arranque» es la primera respuesta después de cargarlo (arranque en frío). Cada configuración se midió en varias ejecuciones; la tabla muestra el rango observado. Las cifras de Qwen 4 proceden de un programa de prueba independiente en el sistema indicado. La medición del sistema Anima completo en una conversación real está pendiente.
 
+**Direcciones emocionales (Qwen 4)**
+
+Cada dirección emocional se mide a partir de pares de ejemplos: el mismo mensaje del usuario, respondido una vez con esa emoción y otra de forma neutral o contraria. Los mensajes están escritos con el estilo real del usuario, y ninguno de los ejemplos de comportamiento nombra la emoción. Para validarla, la dirección se calcula con una mitad de los pares y se prueba con la otra.
+
+| Origen de los ejemplos | Direcciones | Pares por dirección | Coincidencia de las mitades | Aciertos en ejemplos no vistos |
+| --- | --- | --- | --- | --- |
+| frases con palabras emocionales | 3 | 50 | 0,93 a 0,94 | 100 % |
+| comportamiento en la conversación, frente a una respuesta neutral | 6 | 12 | 0,19 a 0,90 | 83 a 100 % |
+| comportamiento en la conversación, frente a las demás emociones o lo contrario | 10 | 16 | 0,46 a 0,84 | 89 a 100 % |
+
+La coincidencia de las mitades es la similitud coseno de las dos direcciones parciales (1 significa la misma dirección). Un acierto significa que, en un par no usado para el cálculo, la dirección distingue correctamente la respuesta emocional de la de comparación. Para cada emoción se busca además, en 17 niveles, la dirección más fuerte con la que las respuestas siguen siendo claras y coherentes; ese nivel cuenta como 100 %. El detector de si el usuario atiende a Anima reconoció 12 de 12 y 14 de 14 frases de prueba sin falsas alarmas.
+
+**Historial de desarrollo**
+
+| Fecha | Paso | Medido |
+| --- | --- | --- |
+| 30.11.2026 | prototipo: núcleo, valores emocionales, memoria, página de chat, conjunto de prueba de 25 preguntas | unas 17 de 25 respuestas buenas |
+| 01.12.2026 | origen de cada recuerdo, estado de ánimo durante varios días, pensamiento propio en las pausas | implementado |
+| 02.12.2026 | modelo mayor con mezcla de expertos, partes del modelo desde SSD y memoria RAM | 6,5 a 8,2 tokens/s |
+| 03.12.2026 | mejora de velocidad: lectura mientras el usuario escribe, 16 GB del modelo fijos en la memoria RAM | primer token 0,6 a 0,7 s; 8,6 tokens/s; 16 GB cubren el 98 % de los usos de expertos |
+| 03.12.2026 | emociones como vectores de dirección directamente en el pensamiento, escala de intensidad | detección de atención 12 de 12 |
+| 04.12.2026 | Qwen 4 35B-A3B, vectores de dirección para Qwen 4 añadidos a llama.cpp, espacios de trabajo separados para conversación y tiempo libre | 36 a 44 tokens/s; vuelta del tiempo libre 1,8 s en lugar de 21 s; 19 direcciones emocionales medidas |
+| 05.12.2026 | contribución a llama.cpp aceptada | |
+| 06.12.2026 | tres espacios de trabajo con autocorrección, mensajes de voz y lectura en voz alta, memoria con pruebas, impulso y deseo de cercanía | mensajes de voz 8 de 8 pruebas automáticas; prueba completa en conversación pendiente |
+
 ## Política de modelos
 
 Anima no depende de un modelo concreto. Cuando aparece un modelo mejor con licencia abierta que funciona en un PC doméstico, se sustituye el componente de lenguaje; la memoria y el carácter se mantienen. El modelo actual es Qwen 4 35B-A3B (licencia Apache 2.0).
@@ -113,6 +140,16 @@ Anima no depende de un modelo concreto. Cuando aparece un modelo mejor con licen
 2. Voz y percepción: mensajes de voz y lectura en voz alta, más adelante conversación libre como una llamada; imágenes, música. *En curso.*
 3. Aprendizaje duradero a partir de la experiencia manteniendo un carácter estable. *Objetivo de investigación.*
 4. Uso en una plataforma robótica. *Objetivo a largo plazo.*
+
+**Próximos pasos**
+
+- medición del sistema completo en una conversación real con Qwen 4 (primer token, vuelta del tiempo libre)
+- medición de las dos nuevas direcciones emocionales, impulso y deseo de cercanía
+- prueba de los mensajes de voz con un micrófono real, después conversación libre como una llamada
+- calibración de la detección de errores en el chat que activa la autocorrección
+- sensores de temperatura y consumo, cambio automático a un modelo más pequeño con sobrecarga
+- versión para otros PC y tarjetas gráficas
+- consolidación duradera de lo aprendido en pequeños pesos adicionales del modelo
 
 
 ## Concepto: Homo symnoeticus
