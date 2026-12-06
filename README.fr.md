@@ -10,6 +10,7 @@ Anima est un projet de recherche indépendant consacré à un personnage d'IA pe
 
 - **Émotions par pilotage des activations.** Les états émotionnels sont appliqués sous forme de vecteurs de pilotage à l'intérieur du modèle pendant la génération du texte, et non comme des instructions dans le prompt. Le comportement découle de l'état interne, sans règles de réaction écrites à la main.
 - **Temps libre autonome.** Sans intervention de l'utilisateur, Anima lit sur des sujets qu'elle choisit elle-même, tient un journal et réutilise ses découvertes dans les conversations suivantes. Un nouveau message interrompt cette activité immédiatement.
+- **Autocorrection sur un espace de travail séparé.** Anima travaille sur plusieurs contextes parallèles dans un ordre fixe : la conversation avec l'utilisateur passe toujours en premier, puis viennent l'autocorrection et son temps libre. Lorsque l'utilisateur signale une réponse comme fausse, elle la vérifie avec ses outils pendant la pause suivante et envoie une réponse améliorée. Si la réponse initiale résiste à la vérification, elle le dit en argumentant au lieu de simplement donner raison. Une réponse améliorée ne devient matériel d'apprentissage qu'après confirmation par l'utilisateur. Le passage d'un contexte à l'autre conserve leur état, rien n'est recalculé. *Implémenté ; pas encore testé en conversation réelle.* Le mécanisme général existe aussi comme projet séparé : [sidethought](https://github.com/eltkeyyy/sidethought).
 - **Chat vocal.** La parole est reconnue pendant que l'utilisateur parle encore. Le système détecte la fin d'un tour de parole, reconnaît les locuteurs connus et répond avec une voix de synthèse. La reconnaissance et la synthèse tournent sur le processeur, la carte graphique restant réservée au modèle de langage.
 - **L'ordinateur comme corps.** Chaque composant du PC a sa propre tâche, et Anima perçoit l'état réel de la machine comme sa condition physique.
 - **Matériel grand public.** Développé et testé sur un PC avec 32 Go de RAM et une carte graphique de 12 Go.
@@ -135,6 +136,7 @@ Anima est elle-même développée selon le principe décrit ci-dessus. Un humain
 ## Contributions
 
 - llama.cpp : prise en charge des vecteurs de pilotage pour l'architecture Qwen 4 ([pull request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), intégrée en décembre 2026).
+- [sidethought](https://github.com/eltkeyyy/sidethought) : projet frère issu du travail sur Anima. Un modèle de langage local utilise le temps d'inactivité pour revérifier les réponses que l'utilisateur a signalées comme fausses, sur un second contexte qui cède immédiatement la priorité à l'utilisateur.
 
 ## À propos de ce dépôt
 

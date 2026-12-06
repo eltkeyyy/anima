@@ -10,6 +10,7 @@ Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlic
 
 - **Gefühle über Aktivierungssteuerung.** Gefühlszustände wirken als Steuervektoren (Richtungen im inneren Zahlenraum des Modells) direkt während der Textausgabe, nicht als Anweisung im Eingabetext. Das Verhalten folgt aus dem inneren Zustand, ohne festgeschriebene Reaktionsregeln.
 - **Eigenständige freie Zeit.** Ohne Eingabe liest Anima zu selbst gewählten Themen, führt ein Tagebuch und bringt Gefundenes in spätere Gespräche ein. Eine neue Nachricht unterbricht das sofort.
+- **Selbstverbesserung auf eigenem Arbeitsplatz.** Anima arbeitet an mehreren getrennten Arbeitsplätzen mit fester Rangfolge: Das Gespräch mit dem Nutzer hat immer Vorrang, danach folgen Selbstverbesserung und freie Zeit. Markiert der Nutzer eine Antwort als falsch, prüft sie diese in der nächsten Pause mit ihren Werkzeugen nach und reicht eine bessere Antwort nach. Hält die ursprüngliche Antwort der Prüfung stand, sagt sie das begründet, statt einfach zuzustimmen. Eine verbesserte Antwort wird erst nach Bestätigung durch den Nutzer zu Lernmaterial. Beim Wechsel zwischen den Arbeitsplätzen bleibt der jeweilige Stand erhalten, es wird nichts neu berechnet. *Umgesetzt; im echten Gespräch noch nicht getestet.* Der allgemeine Mechanismus ist auch als eigenes Projekt verfügbar: [sidethought](https://github.com/eltkeyyy/sidethought).
 - **Sprachchat.** Sprache wird erkannt, während noch gesprochen wird. Das System erkennt das Ende eines Redebeitrags und bekannte Sprecher und antwortet mit synthetischer Stimme. Erkennung und Stimme laufen auf dem Prozessor, die Grafikkarte bleibt dem Sprachmodell.
 - **Der Computer als Körper.** Jedes Bauteil des PCs hat eine eigene Aufgabe, und Anima nimmt den echten Zustand des Rechners als ihr körperliches Befinden wahr.
 - **Heim-PC.** Entwickelt und getestet auf einem PC mit 32 GB Arbeitsspeicher und 12 GB Grafikspeicher.
@@ -135,6 +136,7 @@ Anima wird selbst nach dem beschriebenen Prinzip entwickelt. Ein Mensch gibt die
 ## Beiträge
 
 - llama.cpp: Unterstützung von Steuervektoren für die Qwen-4-Architektur ([Pull Request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), übernommen im Dezember 2026).
+- [sidethought](https://github.com/eltkeyyy/sidethought): Schwesterprojekt, entstanden aus der Arbeit an Anima. Ein lokales Sprachmodell nutzt Leerlaufzeit, um vom Nutzer als falsch markierte Antworten auf einem zweiten Arbeitsplatz nachzuprüfen, der dem Nutzer sofort Vorrang gibt.
 
 ## Über dieses Repository
 

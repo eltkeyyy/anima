@@ -10,6 +10,7 @@ Anima es un proyecto de investigación independiente sobre un personaje de IA pe
 
 - **Emociones mediante dirección de activaciones.** Los estados emocionales se aplican como vectores de dirección dentro del modelo mientras genera texto, no como instrucciones en el prompt. El comportamiento surge del estado interno, sin reglas de reacción escritas a mano.
 - **Tiempo libre autónomo.** Sin intervención del usuario, Anima lee sobre temas que elige ella misma, escribe un diario y aporta lo encontrado en conversaciones posteriores. Un mensaje nuevo lo interrumpe de inmediato.
+- **Autocorrección en un espacio de trabajo propio.** Anima trabaja en varios contextos paralelos con un orden fijo: la conversación con el usuario siempre tiene prioridad, después vienen la autocorrección y su tiempo libre. Cuando el usuario marca una respuesta como incorrecta, ella la revisa con sus herramientas en la siguiente pausa y envía una respuesta mejorada. Si la respuesta original resiste la revisión, lo dice con argumentos en lugar de simplemente dar la razón. Una respuesta mejorada solo se convierte en material de aprendizaje cuando el usuario la confirma. Al cambiar entre los contextos se conserva su estado y no se recalcula nada. *Implementado; aún no probado en conversación real.* El mecanismo general también está disponible como proyecto independiente: [sidethought](https://github.com/eltkeyyy/sidethought).
 - **Chat de voz.** El habla se reconoce mientras el usuario todavía está hablando. El sistema detecta el final de cada turno, reconoce a hablantes conocidos y responde con voz sintetizada. Reconocimiento y síntesis funcionan en el procesador; la GPU queda para el modelo de lenguaje.
 - **El ordenador como cuerpo.** Cada pieza del PC tiene su propia tarea, y Anima percibe el estado real de la máquina como su condición física.
 - **Hardware doméstico.** Desarrollado y probado en un PC con 32 GB de RAM y una tarjeta gráfica de 12 GB.
@@ -135,6 +136,7 @@ Anima se desarrolla según el mismo principio descrito arriba. Una persona marca
 ## Contribuciones
 
 - llama.cpp: soporte de vectores de dirección para la arquitectura Qwen 4 ([pull request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), incorporado en diciembre de 2026).
+- [sidethought](https://github.com/eltkeyyy/sidethought): proyecto hermano surgido del trabajo en Anima. Un modelo de lenguaje local usa el tiempo inactivo para revisar respuestas que el usuario marcó como incorrectas, en un segundo contexto que cede la prioridad al usuario de inmediato.
 
 ## Sobre este repositorio
 

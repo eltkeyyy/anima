@@ -10,6 +10,7 @@ Anima is an independent research project on a persistent AI character that runs 
 
 - **Emotion through activation steering.** Emotional states are applied as steering vectors inside the model while it generates text, not as instructions in the prompt. Behaviour follows from the internal state, without hand-written reaction rules.
 - **Autonomous idle time.** Without user input, Anima reads about topics of her own choice, keeps a diary and brings what she found into later conversations. A new message interrupts this immediately.
+- **Self-correction on a separate track.** Anima works on several parallel contexts with a fixed order: the conversation with the user always comes first, then self-correction, then her free time. When the user marks an answer as wrong, she re-checks it with her tools during the next pause and follows up with an improved answer. If the original answer holds up, she says so with reasons instead of simply agreeing. An improved answer only becomes training material after the user confirms it. Switching between the contexts keeps their state, nothing is recomputed. *Implemented; not yet tested in live conversation.* The general mechanism is also available as a separate project: [sidethought](https://github.com/eltkeyyy/sidethought).
 - **Voice chat.** Speech is recognised while the user is still talking. The system detects the end of a turn, recognises known speakers and answers with synthesised speech. Recognition and synthesis run on the CPU, leaving the GPU to the language model.
 - **The computer as a body.** Every part of the PC has its own task, and Anima perceives the real state of the machine as her physical condition.
 - **Consumer hardware.** Developed and tested on a PC with 32 GB RAM and a 12 GB graphics card.
@@ -135,6 +136,7 @@ Anima is itself developed according to the principle described above. A human se
 ## Contributions
 
 - llama.cpp: steering vector support for the Qwen 4 architecture ([pull request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), merged December 2026).
+- [sidethought](https://github.com/eltkeyyy/sidethought): sister project that grew out of Anima. A local language model uses idle time to re-check answers the user marked as wrong, on a second context that yields immediately to the user.
 
 ## About this repository
 
