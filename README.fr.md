@@ -4,6 +4,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Русский](README.ru.md)
 
+Travail en cours, problèmes rencontrés et leurs solutions : [Journal d'avancement](PROGRESS.fr.md)
+
 Anima est un projet de recherche indépendant consacré à un personnage d'IA persistant qui fonctionne entièrement sur un seul PC grand public. Un modèle de langage ouvert prend en charge le langage. La mémoire, l'état émotionnel, le comportement autonome et la voix sont des composants distincts développés autour de lui. Aucun service cloud n'est nécessaire.
 
 ## Points clés
@@ -101,7 +103,7 @@ L'objectif est un système dont l'état exprimé a toujours une cause mesurable.
 | Carte graphique | AMD Radeon RX 6700 XT, 12 Go |
 | Stockage | SSD NVMe, PCIe |
 | Système d'exploitation | Linux |
-| Moteur d'inférence | llama.cpp (Vulkan) |
+| Moteur d'inférence | llama.cpp (Vulkan) pour les résultats ci-dessous ; depuis le 8 décembre 2026 [Strata](https://github.com/Niko1221/Strata) (HIP), voir le [journal d'avancement](PROGRESS.fr.md) |
 | Modèle de langage | Qwen 4 35B-A3B, quantifié sur 4 bits |
 
 **Résultats**

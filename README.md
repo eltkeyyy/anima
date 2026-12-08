@@ -4,6 +4,8 @@
 
 **English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
+Current work, problems found and how they were solved: [Progress log](PROGRESS.md)
+
 Anima is an independent research project on a persistent AI character that runs entirely on a single consumer PC. An open language model handles language. Memory, emotional state, autonomous behaviour and voice are separate components built around it. No cloud services are required.
 
 ## Highlights
@@ -101,7 +103,7 @@ The goal is a system whose stated condition always has a measurable cause. In a 
 | Graphics card | AMD Radeon RX 6700 XT, 12 GB |
 | Storage | NVMe SSD, PCIe |
 | Operating system | Linux |
-| Inference engine | llama.cpp (Vulkan) |
+| Inference engine | llama.cpp (Vulkan) for the results below; since 8 December 2026 [Strata](https://github.com/Niko1221/Strata) (HIP), see the [progress log](PROGRESS.md) |
 | Language model | Qwen 4 35B-A3B, 4-bit quantised |
 
 **Results**

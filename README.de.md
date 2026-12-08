@@ -4,6 +4,8 @@
 
 [English](README.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
+Woran gerade gearbeitet wird, gefundene Probleme und ihre Lösungen: [Arbeitsstand](PROGRESS.de.md)
+
 Anima ist ein unabhängiges Forschungsprojekt zu einer dauerhaften KI-Persönlichkeit, die vollständig auf einem einzelnen Heim-PC läuft. Ein offenes Sprachmodell übernimmt die Sprache. Gedächtnis, Gefühlszustand, eigenständiges Verhalten und Stimme sind eigene Bausteine, die darum herum entwickelt werden. Cloud-Dienste werden nicht benötigt.
 
 ## Schwerpunkte
@@ -101,7 +103,7 @@ Ziel ist ein System, dessen geäußertes Befinden immer eine messbare Ursache ha
 | Grafikkarte | AMD Radeon RX 6700 XT, 12 GB |
 | Speicher | NVMe-SSD, PCIe |
 | Betriebssystem | Linux |
-| Rechenprogramm | llama.cpp (Vulkan) |
+| Rechenprogramm | llama.cpp (Vulkan) für die Ergebnisse unten; seit 8. Dezember 2026 [Strata](https://github.com/Niko1221/Strata) (HIP), siehe [Arbeitsstand](PROGRESS.de.md) |
 | Sprachmodell | Qwen 4 35B-A3B, auf 4 Bit verkleinert |
 
 **Ergebnisse**
