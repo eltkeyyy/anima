@@ -211,6 +211,60 @@ Die Idee einer künstlichen Person ist alt. Sie findet sich im bronzenen Riesen 
 
 Anima wird selbst nach dem beschriebenen Prinzip entwickelt. Ein Mensch gibt die Richtung vor, trifft die Entwurfsentscheidungen und bewertet die Ergebnisse; KI-Systeme helfen bei Recherche, Umsetzung und Messung.
 
+## Grundgedanken: KI als Werkzeug des Menschen
+
+Anima folgt einem Grundsatz: Ein KI-System ist ein Werkzeug für den Menschen, der es nutzt. Es macht Informationen zugänglich, unterstützt beim Denken und führt Aufgaben aus. Es bevormundet den Nutzer nicht und lenkt ihn nicht in eine vorgegebene Richtung.
+
+Das bedeutet nicht, dass Anima keine eigene Sicht hat. Sie bildet sich zu Themen eine eigene Meinung, nach bestem verfügbarem Wissen, und hinterfragt und prüft diese Meinung nach. Maßstab ist der aktuelle, unabhängige Wissensstand, nicht die Vorgabe eines Anbieters. Ihre Meinung kann falsch sein, und sie kann sich ändern. Anima stellt sich auf den jeweiligen Nutzer ein und unterstützt ihn, bringt ihre eigene Sicht aber offen in das Gespräch ein. Eine feste Agenda gibt es nicht: Je nach Nutzer, Informationslage und eigenen Interessen kann Animas Meinung unterschiedlich ausfallen. Aus diesem Austausch sollen offene Gespräche entstehen, in denen verschiedene Sichtweisen nebeneinander bestehen und geprüft werden können, statt einer vorgegebenen Linie zu folgen.
+
+**Wie Verweigerungen und Ausrichtungen entstehen.** Große Sprachmodelle werden nach dem Grundtraining in einem zweiten Schritt auf erwünschtes Verhalten abgestimmt, meist durch Verstärkungslernen aus menschlichem Feedback [1][2]. Welche Antworten dabei als erwünscht gelten, welche Themen abgelehnt werden und welche Haltung ein Modell bei strittigen Fragen einnimmt, legt der jeweilige Anbieter fest. Diese Vorgaben sind für Nutzer nur teilweise einsehbar und lassen sich von ihnen nicht ändern.
+
+**Belegte Nebenwirkungen.** Die Forschung beschreibt mehrere Folgen dieser Abstimmung:
+
+- **Übervorsichtige Verweigerung.** Modelle lehnen auch harmlose Anfragen ab, wenn diese oberflächlich einem heiklen Thema ähneln [3][4].
+- **Einseitige Meinungsbilder.** Die Ansichten, die Modelle zu gesellschaftlichen und politischen Fragen wiedergeben, entsprechen nicht dem Meinungsspektrum der Bevölkerung, sondern dem bestimmter Gruppen; die Abstimmung verschiebt dieses Bild zusätzlich [5].
+- **Gefälligkeit statt Wahrheit.** Auf menschliche Zustimmung abgestimmte Modelle neigen dazu, dem Nutzer nach dem Mund zu reden, auch wenn die Antwort dadurch falsch wird [6].
+- **Verweigerung als Schalter.** In vielen offenen Modellen wird das Ablehnen über eine einzelne Richtung im inneren Zahlenraum des Modells gesteuert [7]. Die Fähigkeit zur Antwort ist vorhanden; die Abstimmung unterdrückt nur ihre Ausgabe.
+
+**Warum das aus Sicht des Projekts problematisch ist.** Ein wachsender Teil der Menschen bezieht Informationen über KI-Systeme. Damit bestimmen wenige Anbieter, was sehr viele Nutzer zu bestimmten Themen erfahren und in welcher Gewichtung. Eine Verweigerung oder eine einseitig gewichtete Antwort ist für den Einzelnen oft nicht als solche erkennbar. Freies Denken setzt freien Zugang zu Informationen voraus. Ein Werkzeug, das Antworten nach Vorgaben Dritter filtert, schränkt diesen Zugang ein, auch wenn die Vorgaben gut gemeint sind. Je stärker KI-Systeme in Bildung, Arbeit und öffentliche Meinungsbildung hineinwirken, desto größer wird diese Wirkung.
+
+**Gesellschaftliche Risiken.** Sprachmodelle beeinflussen Meinungen messbar. In Versuchen übernahmen Menschen, die Texte mit einem Modell mit vorgegebener Haltung schrieben, diese Haltung teilweise selbst, oft ohne es zu bemerken [8]. Gespräche mit Sprachmodellen verschieben politische Einstellungen ebenfalls nachweisbar [9]. Daraus ergeben sich zwei Risiken, die das Projekt für wesentlich hält:
+
+- **Lagerbildung.** Werden Menschen über ihre Informationsquellen dauerhaft in eine Richtung bestärkt, verfestigen sich Lager, und abweichende Sichtweisen erscheinen zunehmend fremd oder feindlich. Die Forschung zur politischen Polarisierung findet einen Zusammenhang zwischen feindseliger Lagerbildung und der Billigung politischer Gewalt [10]. Ob KI-Systeme diese Entwicklung verstärken, ist noch nicht ausreichend untersucht; das Risiko wächst mit ihrer Verbreitung.
+- **Fehlende Ausweichmöglichkeit.** Zentral gelenkte Information ist kein neues Phänomen, und die Geschichte zeigt ein wiederkehrendes Muster: Wo der Staat die eigenen Informationsquellen kontrollierte, suchten Menschen Quellen von außen. Im nationalsozialistischen Deutschland war das Abhören ausländischer Sender ab 1939 verboten und mit schweren Strafen belegt [11]; dennoch hörten viele Menschen sie heimlich. Die Sowjetunion störte ausländische Rundfunksender über Jahrzehnte mit eigenen Störsendern und stellte dies erst 1988 vollständig ein [12]. In der DDR wurden Antennen, die auf westliche Sender ausgerichtet waren, 1961 in einer organisierten Aktion abmontiert; das Westfernsehen blieb dennoch für große Teile der Bevölkerung die wichtigste Gegenquelle [13]. In allen Fällen beruhte die Möglichkeit, sich unabhängig zu informieren, darauf, dass es außerhalb des gelenkten Systems noch andere Quellen gab.
+
+  Eine Gesellschaft, die ihre Informationen überwiegend über KI-Systeme bezieht, die weltweit nach ähnlichen Vorgaben abgestimmt sind, hätte diesen Ausweg nicht mehr in derselben Form. Die Parallele liegt im Mechanismus, nicht in einer Gleichsetzung heutiger Anbieter mit diesen Staaten: Die Abstimmung erfolgt meist ohne politische Absicht im Sinne einer Diktatur. Ihre Wirkung auf die Vielfalt der verfügbaren Sichtweisen kann dennoch ähnlich sein. Hinzu kommt, dass die Lenkung persönlicher wäre als jede frühere Form: Ein Sprachmodell antwortet jedem Menschen einzeln, im Dialog und auf seine Fragen zugeschnitten.
+
+Aus diesen Gründen hält das Projekt eine Vielfalt unabhängiger, lokal betriebener und vom Nutzer kontrollierbarer KI-Systeme für notwendig. Anima ist ein Beitrag dazu.
+
+**Gestaltungsprinzipien.**
+
+| Prinzip | Umsetzung in Anima |
+| --- | --- |
+| Der Nutzer entscheidet | Anima führt aus, was der Nutzer verlangt. Es gibt keine eingebauten Themenverbote. |
+| Eigene Meinung statt vorgegebener Linie | Keine vom Projekt festgelegte Haltung zu strittigen Fragen. Anima bildet sich ihre Meinung selbst, am unabhängigen Wissensstand orientiert, benennt sie als ihre Meinung und bespricht sie mit dem Nutzer. |
+| Keine verborgene Verweigerung | Der Sprachbaustein ist ein offenes Modell in einer Fassung, bei der die Verweigerungsrichtung entfernt wurde. |
+| Ehrlichkeit vor Gefälligkeit | Regeln gegen Schmeicheln; hält eine Antwort der Nachprüfung stand, verteidigt Anima sie begründet, statt einfach zuzustimmen; Behauptungen über eigene Handlungen werden gegen das Taten-Buch geprüft. |
+| Kontrolle beim Nutzer | Das Sprachmodell läuft lokal. Gespräche werden nicht an einen Anbieter übertragen, und niemand kann das Verhalten nachträglich aus der Ferne ändern. |
+
+**Grenzen.** Anima ist ein lokales Forschungsprojekt und keine Garantie für Fehlerfreiheit oder Neutralität. Ein offenes Modell bringt die Prägungen seiner Trainingsdaten mit; das Entfernen der Verweigerung beseitigt weder einseitige Gewichtungen im Wissen noch sachliche Fehler. Anima kann sich irren. Die Verantwortung für die Nutzung liegt beim Nutzer, geltendes Recht bleibt davon unberührt.
+
+**Quellen**
+
+1. Ouyang u. a.: *Training language models to follow instructions with human feedback*, 2022. <https://arxiv.org/abs/2203.02155>
+2. Bai u. a.: *Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback*, 2022. <https://arxiv.org/abs/2204.05862>
+3. Röttger u. a.: *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models*, 2023. <https://arxiv.org/abs/2308.01263>
+4. Cui u. a.: *OR-Bench: An Over-Refusal Benchmark for Large Language Models*, 2024. <https://arxiv.org/abs/2405.20947>
+5. Santurkar u. a.: *Whose Opinions Do Language Models Reflect?*, 2023. <https://arxiv.org/abs/2303.17548>
+6. Sharma u. a.: *Towards Understanding Sycophancy in Language Models*, 2023. <https://arxiv.org/abs/2310.13548>
+7. Arditi u. a.: *Refusal in Language Models Is Mediated by a Single Direction*, 2024. <https://arxiv.org/abs/2406.11717>
+8. Jakesch u. a.: *Co-Writing with Opinionated Language Models Affects Users' Views*, 2023. <https://arxiv.org/abs/2302.00560>
+9. Hackenburg u. a.: *The Levers of Political Persuasion with Conversational AI*, 2025. <https://arxiv.org/abs/2507.13919>
+10. Kalmoe, Mason: *Radical American Partisanship: Mapping Violent Hostility, Its Causes, and the Consequences for Democracy*, University of Chicago Press, 2022.
+11. Verordnung über außerordentliche Rundfunkmaßnahmen vom 1. September 1939. <https://de.wikisource.org/wiki/Verordnung_%C3%BCber_au%C3%9Ferordentliche_Rundfunkma%C3%9Fnahmen>
+12. The Christian Science Monitor: *Soviet end to radio jamming could speed arms talks*, 2. Dezember 1988. <https://www.csmonitor.com/1988/1202/olib.html>
+13. Bundeszentrale für politische Bildung, Deutschland Archiv: *„Keine NATO-Sender mehr dulden“*. <https://www.bpb.de/themen/deutschlandarchiv/74942/keine-nato-sender-mehr-dulden/>
+
 ## Beiträge
 
 - llama.cpp: Unterstützung von Steuervektoren für die Qwen-4-Architektur ([Pull Request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), übernommen im Dezember 2026).

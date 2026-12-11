@@ -211,6 +211,60 @@ L'idée d'une personne artificielle est ancienne. On la trouve dans le géant de
 
 Anima est elle-même développée selon le principe décrit ci-dessus. Un humain fixe la direction, prend les décisions de conception et évalue les résultats ; des systèmes d'IA aident à la recherche, à la mise en œuvre et aux mesures.
 
+## Principes fondamentaux : l'IA comme outil au service de l'humain
+
+Anima suit un principe : un système d'IA est un outil au service de la personne qui l'utilise. Il rend l'information accessible, aide à réfléchir et exécute des tâches. Il ne met pas l'utilisateur sous tutelle et ne l'oriente pas dans une direction prédéfinie.
+
+Cela ne signifie pas qu'Anima n'a pas de point de vue propre. Elle se forge sa propre opinion sur les sujets, selon les meilleures connaissances disponibles, et la remet en question et la vérifie. La référence est l'état actuel et indépendant des connaissances, non les consignes d'un fournisseur. Son opinion peut être fausse et peut évoluer. Anima s'adapte à chaque utilisateur et le soutient, mais apporte ouvertement son propre point de vue dans la conversation. Il n'y a pas d'agenda fixe : selon l'utilisateur, l'information disponible et ses propres centres d'intérêt, l'opinion d'Anima peut varier. Le but de cet échange est d'ouvrir des conversations dans lesquelles différents points de vue peuvent coexister et être examinés, au lieu de suivre une ligne prédéfinie.
+
+**Comment naissent les refus et l'alignement.** Après le pré-entraînement, les grands modèles de langage sont ajustés dans un second temps vers le comportement souhaité, le plus souvent par apprentissage par renforcement à partir de retours humains [1][2]. Quelles réponses sont jugées souhaitables, quels sujets sont refusés et quelle position un modèle adopte sur les questions controversées, c'est le fournisseur qui le décide. Ces consignes ne sont que partiellement visibles pour les utilisateurs, qui ne peuvent pas les modifier.
+
+**Effets secondaires documentés.** La recherche décrit plusieurs conséquences de cet ajustement :
+
+- **Refus excessivement prudent.** Les modèles refusent aussi des demandes inoffensives lorsqu'elles ressemblent superficiellement à un sujet sensible [3][4].
+- **Profils d'opinion unilatéraux.** Les opinions que les modèles expriment sur des questions sociales et politiques ne correspondent pas à l'éventail des opinions de la population, mais à celui de certains groupes ; l'ajustement accentue encore ce décalage [5].
+- **Complaisance plutôt que vérité.** Les modèles ajustés sur l'approbation humaine ont tendance à dire à l'utilisateur ce qu'il veut entendre, même si la réponse devient fausse [6].
+- **Le refus comme interrupteur.** Dans de nombreux modèles ouverts, le refus est commandé par une seule direction dans l'espace numérique interne du modèle [7]. La capacité de répondre existe ; l'ajustement ne fait qu'en supprimer la sortie.
+
+**Pourquoi le projet y voit un problème.** Une part croissante de la population s'informe par l'intermédiaire de systèmes d'IA. Un petit nombre de fournisseurs détermine ainsi ce que de très nombreux utilisateurs apprennent sur certains sujets et avec quelle pondération. Un refus ou une réponse pondérée de manière unilatérale n'est souvent pas reconnaissable comme tel pour l'individu. La liberté de pensée suppose le libre accès à l'information. Un outil qui filtre les réponses selon les consignes de tiers restreint cet accès, même lorsque ces consignes partent d'une bonne intention. Plus les systèmes d'IA influencent l'éducation, le travail et la formation de l'opinion publique, plus cet effet s'accroît.
+
+**Risques pour la société.** Les modèles de langage influencent les opinions de manière mesurable. Lors d'expériences, des personnes qui rédigeaient des textes avec un modèle doté d'une position prédéfinie ont en partie adopté cette position, souvent sans s'en rendre compte [8]. Les conversations avec des modèles de langage modifient elles aussi de manière démontrable les attitudes politiques [9]. Il en découle deux risques que le projet juge essentiels :
+
+- **Formation de camps.** Lorsque les sources d'information renforcent durablement les personnes dans une direction, les camps se figent et les points de vue divergents paraissent de plus en plus étrangers ou hostiles. La recherche sur la polarisation politique établit un lien entre la formation hostile de camps et l'approbation de la violence politique [10]. La question de savoir si les systèmes d'IA renforcent cette évolution n'a pas encore été suffisamment étudiée ; le risque croît avec leur diffusion.
+- **Absence d'échappatoire.** L'information contrôlée de manière centralisée n'est pas un phénomène nouveau, et l'histoire montre un schéma récurrent : là où l'État contrôlait les sources d'information nationales, les gens cherchaient des sources extérieures. Dans l'Allemagne nationale-socialiste, l'écoute des stations étrangères était interdite à partir de 1939 et passible de lourdes peines [11] ; de nombreuses personnes les écoutaient néanmoins en secret. L'Union soviétique a brouillé les stations de radio étrangères pendant des décennies au moyen de ses propres émetteurs de brouillage et n'y a entièrement renoncé qu'en 1988 [12]. En RDA, les antennes orientées vers les émetteurs occidentaux furent démontées en 1961 lors d'une campagne organisée ; la télévision occidentale resta néanmoins la principale source alternative pour une grande partie de la population [13]. Dans tous ces cas, la possibilité de s'informer de manière indépendante reposait sur l'existence d'autres sources en dehors du système contrôlé.
+
+  Une société qui s'informe principalement par des systèmes d'IA ajustés dans le monde entier selon des consignes similaires n'aurait plus cette échappatoire sous la même forme. Le parallèle porte sur le mécanisme, non sur une assimilation des fournisseurs actuels à ces États : l'ajustement se fait le plus souvent sans intention politique au sens d'une dictature. Son effet sur la diversité des points de vue disponibles peut néanmoins être comparable. De plus, l'orientation serait plus personnelle que toute forme antérieure : un modèle de langage répond à chaque personne individuellement, en dialogue et en fonction de ses questions.
+
+Pour ces raisons, le projet juge nécessaire une diversité de systèmes d'IA indépendants, exécutés localement et contrôlables par l'utilisateur. Anima y apporte sa contribution.
+
+**Principes de conception.**
+
+| Principe | Mise en œuvre dans Anima |
+| --- | --- |
+| L'utilisateur décide | Anima exécute ce que l'utilisateur demande. Il n'y a pas d'interdictions thématiques intégrées. |
+| Opinion propre plutôt que ligne prédéfinie | Le projet ne fixe aucune position sur les questions controversées. Anima se forge elle-même son opinion, en s'appuyant sur l'état indépendant des connaissances, la présente comme son opinion et en discute avec l'utilisateur. |
+| Pas de refus caché | Le composant de langage est un modèle ouvert dans une version dont la direction de refus a été retirée. |
+| L'honnêteté avant la complaisance | Règles contre la flatterie ; si une réponse résiste à la vérification, Anima la défend de manière argumentée au lieu de simplement acquiescer ; les affirmations sur ses propres actions sont vérifiées par rapport au registre des actions. |
+| Le contrôle reste à l'utilisateur | Le modèle de langage fonctionne localement. Les conversations ne sont pas transmises à un fournisseur, et personne ne peut modifier son comportement à distance après coup. |
+
+**Limites.** Anima est un projet de recherche local et ne garantit ni l'absence d'erreurs ni la neutralité. Un modèle ouvert porte l'empreinte de ses données d'entraînement ; supprimer le refus n'élimine ni les pondérations unilatérales dans ses connaissances ni les erreurs factuelles. Anima peut se tromper. La responsabilité de l'utilisation incombe à l'utilisateur ; le droit applicable n'en est pas affecté.
+
+**Sources**
+
+1. Ouyang et al. : *Training language models to follow instructions with human feedback*, 2022. <https://arxiv.org/abs/2203.02155>
+2. Bai et al. : *Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback*, 2022. <https://arxiv.org/abs/2204.05862>
+3. Röttger et al. : *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models*, 2023. <https://arxiv.org/abs/2308.01263>
+4. Cui et al. : *OR-Bench: An Over-Refusal Benchmark for Large Language Models*, 2024. <https://arxiv.org/abs/2405.20947>
+5. Santurkar et al. : *Whose Opinions Do Language Models Reflect?*, 2023. <https://arxiv.org/abs/2303.17548>
+6. Sharma et al. : *Towards Understanding Sycophancy in Language Models*, 2023. <https://arxiv.org/abs/2310.13548>
+7. Arditi et al. : *Refusal in Language Models Is Mediated by a Single Direction*, 2024. <https://arxiv.org/abs/2406.11717>
+8. Jakesch et al. : *Co-Writing with Opinionated Language Models Affects Users' Views*, 2023. <https://arxiv.org/abs/2302.00560>
+9. Hackenburg et al. : *The Levers of Political Persuasion with Conversational AI*, 2025. <https://arxiv.org/abs/2507.13919>
+10. Kalmoe, Mason : *Radical American Partisanship: Mapping Violent Hostility, Its Causes, and the Consequences for Democracy*, University of Chicago Press, 2022.
+11. Décret sur les mesures radiophoniques extraordinaires (*Verordnung über außerordentliche Rundfunkmaßnahmen*) du 1er septembre 1939. <https://de.wikisource.org/wiki/Verordnung_%C3%BCber_au%C3%9Ferordentliche_Rundfunkma%C3%9Fnahmen>
+12. The Christian Science Monitor : *Soviet end to radio jamming could speed arms talks*, 2 décembre 1988. <https://www.csmonitor.com/1988/1202/olib.html>
+13. Agence fédérale pour l'éducation civique (bpb), Deutschland Archiv : *„Keine NATO-Sender mehr dulden“* (en allemand). <https://www.bpb.de/themen/deutschlandarchiv/74942/keine-nato-sender-mehr-dulden/>
+
 ## Contributions
 
 - llama.cpp : prise en charge des vecteurs de pilotage pour l'architecture Qwen 4 ([pull request 33786](https://github.com/ggml-org/llama.cpp/pull/33786), intégrée en décembre 2026).
